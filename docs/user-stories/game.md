@@ -95,187 +95,265 @@ SO THAT I can settle the most common kind of game without checking the cards by 
 
 ### INFRA sub-stories
 
-#### GAME-INFRA-001.1: Runnable package skeleton (deployment)
+#### GAME-INFRA-001.1: Dockerfile builds successfully
 
 ```
 AS A developer
-I WANT a `poker_hands` package that runs with `python3 -m poker_hands`
-SO THAT there is somewhere to put the code and a way to run it
+I WANT a Dockerfile in the project root that builds to a Docker image named kata-tests
+SO THAT the same build environment is available on every machine and in CI
 ```
 
-**Architecture references**: Ch 7.3 Developer workstation, Ch 7.4 Installation
-steps, Ch 7.5 No release artefact, ADR-001, QS-8, TD-1
+**Architecture references**: Ch 7.5 Docker image as build and test environment
+(base image `python:3.12-slim`, `docker build -t kata-tests .`), ADR-001,
+QS-8, TD-1
 
-### SCENARIO 1: Package runs on a clean environment
+### SCENARIO 1: Docker image builds without errors
 
 **Scenario ID**: GAME-INFRA-001.1-S1
 
 **GIVEN**
-* a fresh virtual environment with Python 3.12 and only `pytest` and `pytest-bdd` installed
+* the project root contains a `Dockerfile` and a `requirements.txt`
 
 **WHEN**
-* `python3 -m poker_hands` is run with empty stdin
+* `docker build -t kata-tests .` is run from the project root
 
 **THEN**
-* the process exits with status 0
-* nothing is written to stdout
+* the command exits with status 0
+* a local image named `kata-tests` exists
 
-### SCENARIO 2: No runtime dependencies
+### SCENARIO 2: No runtime dependencies in requirements.txt
 
 **Scenario ID**: GAME-INFRA-001.1-S2
 
 **GIVEN**
-* the `[project]` section of `pyproject.toml`
+* the `requirements.txt` in the project root (used by `pip install` inside the image)
 
 **WHEN**
-* its runtime `dependencies` are inspected
+* its contents are inspected
 
 **THEN**
-* the list is empty (standard library only)
-
-### SCENARIO 3: Linting and formatting tools are declared in pyproject.toml
-
-**Scenario ID**: GAME-INFRA-001.1-S3
-
-**GIVEN**
-* the repository contains a `pyproject.toml` with `ruff`, `black`, and `isort` configured
-
-**WHEN**
-* `ruff check .`, `black --check .`, and `isort --check .` are each run against the source tree
-
-**THEN**
-* each command exits with code 0
+* only dev/test packages are listed (`pytest`, `pytest-bdd`)
+* no application runtime packages appear (ADR-001: standard library only)
 
 ---
 
-#### GAME-INFRA-001.2: Acceptance test harness
+#### GAME-INFRA-001.2: Test suite runs inside the Docker container
 
 ```
 AS A developer
-I WANT pytest-bdd set up with a `features/` folder and step definitions in `tests/`
-SO THAT every GIVEN-WHEN-THEN scenario in this bundle can run as a test
+I WANT `docker run --rm kata-tests` to run pytest and exit with the test result code
+SO THAT a single command tells me whether all scenarios pass
 ```
 
-**Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
-Ch 12 Testing terms, QS-5
+**Architecture references**: Ch 7.5 Docker image as build and test environment
+(`docker run --rm kata-tests` runs pytest; exit code is the test result),
+Ch 4.5 Testing strategy, Ch 8.5 Testability, QS-5
 
-### SCENARIO 1: Feature files are discovered and run
+### SCENARIO 1: Default container command runs pytest
 
 **Scenario ID**: GAME-INFRA-001.2-S1
 
 **GIVEN**
-* `features/high_card.feature` contains GAME-STORY-001-S1 to S4
+* the `kata-tests` image has been built (GAME-INFRA-001.1-S1)
 
 **WHEN**
-* `pytest` is run from the repository root
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* the four scenarios are collected and reported by their names
+* pytest output appears in the container log
+* the container exits with status 0 when all tests pass
 
-### SCENARIO 2: Suite is hermetic and fast
+### SCENARIO 2: Container exits with a non-zero status when a test fails
 
 **Scenario ID**: GAME-INFRA-001.2-S2
 
 **GIVEN**
-* the full test suite
+* the `kata-tests` image has been built (GAME-INFRA-001.1-S1)
+* a file `/tmp/test_fail.py` outside the repository contains `def test_always_fails(): assert False`
 
 **WHEN**
-* `pytest` is run with no network access
+* `docker run --rm -v /tmp/test_fail.py:/app/tests/test_fail.py:ro kata-tests` is run
+
+**THEN**
+* pytest reports at least one failure
+* the container exits with a non-zero status
+
+### SCENARIO 3: Test suite is hermetic inside the container
+
+**Scenario ID**: GAME-INFRA-001.2-S3
+
+**GIVEN**
+* the `kata-tests` image has been built (GAME-INFRA-001.1-S1)
+
+**WHEN**
+* `docker run --rm --network none kata-tests` is run
 
 **THEN**
 * all tests pass
-* no files are created outside pytest's temporary directories
-* the run takes less than 5 seconds
+* the container exits with status 0
 
 ---
 
-#### GAME-INFRA-001.3: CI pipeline
+#### GAME-INFRA-001.3: Dependencies are installed correctly in the image
 
 ```
-AS A code reviewer
-I WANT every push checked by ruff, black, isort and pytest
-SO THAT broken or badly formatted code cannot reach main unnoticed
+AS A developer
+I WANT the Docker image to contain pytest and pytest-bdd at their pinned versions
+SO THAT the test run inside the container is reproducible and uses the same versions as the host
 ```
 
-**Architecture references**: Ch 7.3 CI runner, Ch 8.7 Code style
-enforcement, QS-9
+**Architecture references**: Ch 7.3 CI runner (Python 3.12, `pytest`,
+`pytest-bdd`), Ch 7.5 Docker image as build and test environment
+(dependencies from `requirements.txt`), ADR-001
 
-### SCENARIO 1: All checks run on push
+### SCENARIO 1: pytest is importable inside the container
 
 **Scenario ID**: GAME-INFRA-001.3-S1
 
 **GIVEN**
-* a GitHub Actions workflow pinned to Python 3.12
+* the `kata-tests` image has been built
 
 **WHEN**
-* a commit is pushed
+* `docker run --rm kata-tests python3 -c "import pytest; print(pytest.__version__)"` is run
 
 **THEN**
-* the steps run in this order: install dev dependencies, ruff, black --check, isort --check, pytest
-* the workflow fails if any step fails
+* the command exits with status 0
+* a version string is printed
 
-### SCENARIO 2: Pipeline is fast
+### SCENARIO 2: pytest-bdd is installed and its version is readable inside the container
 
 **Scenario ID**: GAME-INFRA-001.3-S2
 
 **GIVEN**
-* the workflow from GAME-INFRA-001.3-S1
+* the `kata-tests` image has been built
 
 **WHEN**
-* it runs on a fresh GitHub-hosted runner
+* `docker run --rm kata-tests python3 -c "import importlib.metadata as m; print(m.version('pytest-bdd'))"` is run
 
 **THEN**
-* it finishes in less than 30 seconds
+* the command exits with status 0
+* a version string is printed
 
-### SCENARIO 3: CI fails fast on a linting violation
+### SCENARIO 3: poker_hands package is importable inside the container
 
 **Scenario ID**: GAME-INFRA-001.3-S3
 
 **GIVEN**
-* the CI pipeline from GAME-INFRA-001.3-S1
+* the `kata-tests` image has been built
+* the `Dockerfile` sets `PYTHONPATH=/app/src` so that `poker_hands` is on the module search path
 
 **WHEN**
-* a commit introduces a PEP 8 violation (for example, an unused import)
+* `docker run --rm kata-tests python3 -c "import poker_hands"` is run
 
 **THEN**
-* `ruff check .` exits with a non-zero code
-* the CI run is marked failed
-* subsequent steps (including `pytest`) do not run
+* the command exits with status 0
 
 ---
 
-#### GAME-INFRA-001.4: Test report artefact (monitoring)
+#### GAME-INFRA-001.4: Project structure supports pytest discovery
 
 ```
-AS A code reviewer
-I WANT CI to publish a JUnit XML test report
-SO THAT I can see which scenario failed without reading raw logs
+AS A developer
+I WANT the repository layout and pytest configuration to let pytest collect every feature file and step definition
+SO THAT adding a new feature file is enough to have its scenarios run automatically
 ```
 
-**Architecture references**: Ch 7.3 CI runner (Artefacts), Ch 8.6 Logging
+**Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
+Ch 7.5 Docker image as build and test environment, QS-5
 
-### SCENARIO 1: Report is attached to every run
+### SCENARIO 1: Feature files in tests/features/ are discovered
 
 **Scenario ID**: GAME-INFRA-001.4-S1
 
 **GIVEN**
-* the workflow from GAME-INFRA-001.3
+* `tests/features/high_card.feature` contains GAME-STORY-001-S1 to S4
+* the `kata-tests` image has been built
 
 **WHEN**
-* pytest finishes, whether it passed or failed
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* a JUnit XML file is uploaded as a workflow artefact
-* every scenario ID from this bundle appears in it as a test case name
+* the four scenarios are collected and their names appear in the pytest output
+
+### SCENARIO 2: Step definitions in tests/ are found automatically
+
+**Scenario ID**: GAME-INFRA-001.4-S2
+
+**GIVEN**
+* step definitions for `tests/features/high_card.feature` live under `tests/`
+* the `kata-tests` image has been built
+
+**WHEN**
+* `docker run --rm kata-tests` is run
+
+**THEN**
+* no "step not found" errors appear
+* all four scenarios pass
+
+### SCENARIO 3: Run completes in under 5 seconds
+
+**Scenario ID**: GAME-INFRA-001.4-S3
+
+**GIVEN**
+* the `kata-tests` image has been built with the full suite so far
+
+**WHEN**
+* `docker run --rm kata-tests` is run
+
+**THEN**
+* the container exits with status 0 within 5 seconds of starting
+
+---
+
+#### GAME-INFRA-001.5: CI pipeline builds the image and runs the tests inside it
+
+```
+AS A code reviewer
+I WANT every push to trigger a CI job that builds the Docker image and runs pytest inside it
+SO THAT broken code or a broken Dockerfile cannot reach main unnoticed
+```
+
+**Architecture references**: Ch 7.3 CI runner (steps: `docker build` then
+`docker run --rm kata-tests`), Ch 7.5 Docker image as build and test
+environment, ADR-007
+
+### SCENARIO 1: CI builds the image and runs the tests on push
+
+**Scenario ID**: GAME-INFRA-001.5-S1
+
+**GIVEN**
+* `.github/workflows/ci.yml` defines a `build-and-test` job that runs on push
+* the job steps are: checkout, `docker build -t kata-tests .`, then `docker run --rm kata-tests`
+
+**WHEN**
+* a commit is pushed to a branch matched by the workflow trigger
+
+**THEN**
+* the CI job runs both steps in that order
+* the job succeeds if and only if the container exits with status 0
+
+### SCENARIO 2: CI fails when the image does not build
+
+**Scenario ID**: GAME-INFRA-001.5-S2
+
+**GIVEN**
+* the CI workflow from GAME-INFRA-001.5-S1
+
+**WHEN**
+* a commit introduces a syntax error in the `Dockerfile` that prevents the build
+
+**THEN**
+* the `docker build` step exits with a non-zero code
+* the CI job is marked failed
+* the `docker run` step does not execute
 
 ---
 
 #### Data store and event handling: not applicable
 
-The standard INFRA checklist also asks for a data store and event handling.
-This system has neither: there is no persistence (Ch 1.2 Out of scope,
-ADR-001) and no message bus (Ch 3.1). No sub-stories are created for them.
-GAME-INFRA-001.2-S2 checks that nothing gets written to disk.
+There is no persistence (Ch 1.2 Out of scope, ADR-001) and no message bus
+(Ch 3.1). No sub-stories are created for them. GAME-INFRA-001.2-S3 checks
+that the suite passes with no network access.
 
 ---
 
@@ -625,11 +703,15 @@ cli writes to stdout", Ch 8.5 (cli tested through subprocess or an injected buff
 
 ### Implementation order
 
-1. GAME-INFRA-001.1, 001.2, 001.3, 001.4: package, test harness, CI, report
-2. GAME-BE-001.1, 001.2, 001.3, 001.4, 001.5: domain types first, then each
+1. GAME-INFRA-001.1: Dockerfile and requirements.txt (image builds)
+2. GAME-INFRA-001.2: default container command runs pytest; exit code is the result
+3. GAME-INFRA-001.3: pytest, pytest-bdd and poker_hands all importable in the container
+4. GAME-INFRA-001.4: tests/features/ and tests/ layout; pytest discovers all scenarios in the container
+5. GAME-INFRA-001.5: ci.yml builds the image and runs tests on push
+6. GAME-BE-001.1, 001.2, 001.3, 001.4, 001.5: domain types first, then each
    pipeline stage in data-flow order
-3. GAME-FE-001.1, 001.2: formatter, then cli
-4. GAME-STORY-001-S1 to S4 end to end: the kata samples pass through the real CLI
+7. GAME-FE-001.1, 001.2: formatter, then cli
+8. GAME-STORY-001-S1 to S4 end to end: the kata samples pass through the real CLI
 
 ---
 
@@ -644,15 +726,19 @@ and a testable THEN clause.
 | GAME-STORY-001-S2 | GAME-STORY-001 | QS-1 sample 3, QS-4 | exact output line |
 | GAME-STORY-001-S3 | GAME-STORY-001 | Ch 6.2, QS-1 sample 4, QS-3 | exact output line |
 | GAME-STORY-001-S4 | GAME-STORY-001 | R-1 | exact output line |
-| GAME-INFRA-001.1-S1 | GAME-INFRA-001.1 | Ch 7.4, QS-8 | exit code, empty stdout |
-| GAME-INFRA-001.1-S2 | GAME-INFRA-001.1 | ADR-001 | empty dependency list |
-| GAME-INFRA-001.1-S3 | GAME-INFRA-001.1 | Ch 8.7, CV-1 | each linter exits 0 |
-| GAME-INFRA-001.2-S1 | GAME-INFRA-001.2 | Ch 8.5 | scenarios collected |
-| GAME-INFRA-001.2-S2 | GAME-INFRA-001.2 | Ch 3.3 Isolation, QS-5 | pass, no files, < 5 s |
-| GAME-INFRA-001.3-S1 | GAME-INFRA-001.3 | Ch 7.3, Ch 8.7 | step order, fails on failure |
-| GAME-INFRA-001.3-S2 | GAME-INFRA-001.3 | QS-9 | < 30 s |
-| GAME-INFRA-001.3-S3 | GAME-INFRA-001.3 | CV-1, OC-3 | ruff non-zero; run failed; pytest skipped |
-| GAME-INFRA-001.4-S1 | GAME-INFRA-001.4 | Ch 7.3 Artefacts | XML uploaded, IDs present |
+| GAME-INFRA-001.1-S1 | GAME-INFRA-001.1 | Ch 7.5 | docker build exits 0; image exists |
+| GAME-INFRA-001.1-S2 | GAME-INFRA-001.1 | ADR-001, Ch 7.5 | only pytest/pytest-bdd in requirements |
+| GAME-INFRA-001.2-S1 | GAME-INFRA-001.2 | Ch 7.5, QS-5 | pytest output; exit 0 |
+| GAME-INFRA-001.2-S2 | GAME-INFRA-001.2 | Ch 7.5 | /tmp file mounted via -v; non-zero exit |
+| GAME-INFRA-001.2-S3 | GAME-INFRA-001.2 | Ch 7.5, QS-5 | passes with --network none |
+| GAME-INFRA-001.3-S1 | GAME-INFRA-001.3 | Ch 7.3, Ch 7.5, ADR-001 | pytest importable; version printed |
+| GAME-INFRA-001.3-S2 | GAME-INFRA-001.3 | Ch 7.3, Ch 7.5 | importlib.metadata version; exit 0 |
+| GAME-INFRA-001.3-S3 | GAME-INFRA-001.3 | Ch 7.5, ADR-001 | poker_hands importable via PYTHONPATH=/app/src |
+| GAME-INFRA-001.4-S1 | GAME-INFRA-001.4 | Ch 7.5, Ch 8.5, QS-5 | scenarios in tests/features/ collected |
+| GAME-INFRA-001.4-S2 | GAME-INFRA-001.4 | Ch 7.5, Ch 8.5 | no step-not-found errors; all pass |
+| GAME-INFRA-001.4-S3 | GAME-INFRA-001.4 | Ch 7.5, QS-5 | exits within 5 s |
+| GAME-INFRA-001.5-S1 | GAME-INFRA-001.5 | Ch 7.3, Ch 7.5 | CI builds then runs container; job result = exit code |
+| GAME-INFRA-001.5-S2 | GAME-INFRA-001.5 | Ch 7.3, Ch 7.5 | bad Dockerfile fails CI; docker run skipped |
 | GAME-BE-001.1-S1 | GAME-BE-001.1 | ADR-003, Ch 8.1 | comparison and int values |
 | GAME-BE-001.1-S2 | GAME-BE-001.1 | Ch 8.4 | error raised, set size 1 |
 | GAME-BE-001.2-S1 | GAME-BE-001.2 | Ch 5.3 hand | player and length |
@@ -847,42 +933,42 @@ SO THAT they run with the rest of the suite and show up separately in the test r
 ```
 
 **Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
-OC-2, QS-5, Ch 7.3 CI runner (Artefacts)
+OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 
 ### SCENARIO 1: Pair scenarios are collected next to the High Card ones
 
 **Scenario ID**: GAME-INFRA-002.1-S1
 
 **GIVEN**
-* `features/pairs.feature` contains GAME-STORY-002-S1 to S9
+* `tests/features/pairs.feature` contains GAME-STORY-002-S1 to S9
+* the `kata-tests` image has been rebuilt
 
 **WHEN**
-* `pytest` is run from the repository root
+* `docker run --rm kata-tests` is run
 
 **THEN**
 * the nine scenarios are collected and reported by their names
-* the GAME-STORY-001 scenarios in `features/high_card.feature` are still collected and pass
+* the GAME-STORY-001 scenarios in `tests/features/high_card.feature` are still collected and pass
 
-### SCENARIO 2: CI reports the new scenarios without workflow changes
+### SCENARIO 2: Container suite collects the new scenarios with no Dockerfile change
 
 **Scenario ID**: GAME-INFRA-002.1-S2
 
 **GIVEN**
-* the CI workflow from GAME-INFRA-001.3
+* the `kata-tests` image is rebuilt after a commit that adds `tests/features/pairs.feature`
 
 **WHEN**
-* a commit adding `features/pairs.feature` is pushed
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* the workflow file is unchanged
-* the JUnit XML report from GAME-INFRA-001.4 contains GAME-STORY-002-S1 to S9
+* the pytest output contains GAME-STORY-002-S1 to S9
 
 #### Deployment, data store, events and monitoring: no new work
 
-Deployment (GAME-INFRA-001.1), CI (GAME-INFRA-001.3) and the test report
-(GAME-INFRA-001.4) are reused unchanged. Data store and events remain not
-applicable (Ch 1.2 Out of scope, ADR-001, Ch 3.1), and there is still no
-logging (Ch 8.6).
+Docker build, container test run, dependency installation, pytest discovery
+and CI (GAME-INFRA-001.1 to 001.5) are reused unchanged. Data store and
+events remain not applicable (Ch 1.2 Out of scope, ADR-001, Ch 3.1), and
+there is still no logging (Ch 8.6).
 
 ---
 
@@ -1222,7 +1308,7 @@ Ten displays as "10", face cards spelled out)
 
 ### Implementation order
 
-1. GAME-INFRA-002.1: add `features/pairs.feature` (its scenarios fail until the code exists)
+1. GAME-INFRA-002.1: add `tests/features/pairs.feature` (its scenarios fail until the code exists)
 2. GAME-BE-002.1: extend `ranker` to classify Pair
 3. GAME-BE-002.2: extend `ranker` to classify Two Pairs
 4. GAME-BE-002.3: add the primary-rank table to `ranker`
@@ -1245,8 +1331,8 @@ Ten displays as "10", face cards spelled out)
 | GAME-STORY-002-S7 | GAME-STORY-002 | QS-3 | exact output line `Tie.` |
 | GAME-STORY-002-S8 | GAME-STORY-002 | Ch 4.4 Two Pairs key, README reason rule | exact output line, no kicker |
 | GAME-STORY-002-S9 | GAME-STORY-002 | QS-4, R-1 | exact output line |
-| GAME-INFRA-002.1-S1 | GAME-INFRA-002.1 | Ch 8.5, OC-2 | scenarios collected, 001 still passes |
-| GAME-INFRA-002.1-S2 | GAME-INFRA-002.1 | Ch 7.3 | workflow unchanged, IDs in report |
+| GAME-INFRA-002.1-S1 | GAME-INFRA-002.1 | Ch 8.5, OC-2, Ch 7.5 | tests/features/pairs.feature collected; 001 still passes |
+| GAME-INFRA-002.1-S2 | GAME-INFRA-002.1 | Ch 7.5 | Dockerfile unchanged; IDs in output |
 | GAME-BE-002.1-S1 | GAME-BE-002.1 | Ch 4.4, Ch 8.1 | category PAIR; key (5,13,8,3) |
 | GAME-BE-002.1-S2 | GAME-BE-002.1 | Ch 4.4, R-1 | category PAIR; kickers descending |
 | GAME-BE-002.1-S3 | GAME-BE-002.1 | Ch 4.4, Ch 8.1 | category PAIR; not TWO_PAIRS |
@@ -1413,40 +1499,42 @@ SO THAT they run with the rest of the suite and appear separately in the test re
 ```
 
 **Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
-OC-2, QS-5, Ch 7.3 CI runner (Artefacts)
+OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 
 ### SCENARIO 1: Sets-of-ranks scenarios are collected alongside earlier ones
 
 **Scenario ID**: GAME-INFRA-003.1-S1
 
 **GIVEN**
-* `features/sets_of_ranks.feature` contains GAME-STORY-003-S1 to S6
+* `tests/features/sets_of_ranks.feature` contains GAME-STORY-003-S1 to S6
+* the `kata-tests` image has been rebuilt
 
 **WHEN**
-* `pytest` is run from the repository root
+* `docker run --rm kata-tests` is run
 
 **THEN**
 * the six scenarios are collected and reported by their names
 * all GAME-STORY-001 and GAME-STORY-002 scenarios still pass
 
-### SCENARIO 2: CI reports the new scenarios without workflow changes
+### SCENARIO 2: Container suite collects the new scenarios with no Dockerfile change
 
 **Scenario ID**: GAME-INFRA-003.1-S2
 
 **GIVEN**
-* the CI workflow from GAME-INFRA-001.3
+* the `kata-tests` image is rebuilt after a commit that adds `tests/features/sets_of_ranks.feature`
 
 **WHEN**
-* a commit adding `features/sets_of_ranks.feature` is pushed
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* the workflow file is unchanged
-* the JUnit XML report contains GAME-STORY-003-S1 to S6
+* the pytest output contains GAME-STORY-003-S1 to S6
+* the `Dockerfile` is unchanged
 
 #### Deployment, data store, events and monitoring: no new work
 
-All reused from GAME-STORY-001 (GAME-INFRA-001.1, 001.3, 001.4). Data store
-and events remain not applicable (Ch 1.2, ADR-001, Ch 3.1). No logging
+Docker build, container test run, dependency installation, pytest discovery
+and CI (GAME-INFRA-001.1 to 001.5) are reused unchanged. Data store and
+events remain not applicable (Ch 1.2, ADR-001, Ch 3.1). No logging
 (Ch 8.6).
 
 ---
@@ -1714,7 +1802,7 @@ Ten displays as "10", face cards spelled out)
 
 ### Implementation order
 
-1. GAME-INFRA-003.1: add `features/sets_of_ranks.feature`
+1. GAME-INFRA-003.1: add `tests/features/sets_of_ranks.feature`
 2. GAME-BE-003.1: extend `ranker` to classify Three of a Kind
 3. GAME-BE-003.2: extend `ranker` to classify Full House
 4. GAME-BE-003.3: extend `ranker` to classify Four of a Kind
@@ -1735,8 +1823,8 @@ Ten displays as "10", face cards spelled out)
 | GAME-STORY-003-S4 | GAME-STORY-003 | Ch 4.4 Full House key, R-1 | exact output line |
 | GAME-STORY-003-S5 | GAME-STORY-003 | Ch 12, R-1 | exact output line |
 | GAME-STORY-003-S6 | GAME-STORY-003 | Ch 12, R-1 | exact output line |
-| GAME-INFRA-003.1-S1 | GAME-INFRA-003.1 | Ch 8.5, OC-2 | scenarios collected; earlier pass |
-| GAME-INFRA-003.1-S2 | GAME-INFRA-003.1 | Ch 7.3 | workflow unchanged; IDs in report |
+| GAME-INFRA-003.1-S1 | GAME-INFRA-003.1 | Ch 8.5, OC-2, Ch 7.5 | tests/features/sets_of_ranks.feature collected; earlier pass |
+| GAME-INFRA-003.1-S2 | GAME-INFRA-003.1 | Ch 7.5 | Dockerfile unchanged; IDs in output |
 | GAME-BE-003.1-S1 | GAME-BE-003.1 | Ch 12, Ch 8.1 | THREE_OF_A_KIND; key (7,) |
 | GAME-BE-003.2-S1 | GAME-BE-003.2 | Ch 4.4, Ch 8.1 | FULL_HOUSE; key (4,2) |
 | GAME-BE-003.2-S2 | GAME-BE-003.2 | Ch 4.4, R-1 | three-rank first regardless of order |
@@ -1936,40 +2024,42 @@ SO THAT they run with the rest of the suite and appear separately in the test re
 ```
 
 **Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
-OC-2, QS-5, Ch 7.3 CI runner (Artefacts)
+OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 
 ### SCENARIO 1: Straight and flush scenarios are collected alongside earlier ones
 
 **Scenario ID**: GAME-INFRA-004.1-S1
 
 **GIVEN**
-* `features/straights_and_flushes.feature` contains GAME-STORY-004-S1 to S9
+* `tests/features/straights_and_flushes.feature` contains GAME-STORY-004-S1 to S9
+* the `kata-tests` image has been rebuilt
 
 **WHEN**
-* `pytest` is run from the repository root
+* `docker run --rm kata-tests` is run
 
 **THEN**
 * the nine scenarios are collected and reported by their names
 * all earlier GAME-STORY scenarios still pass
 
-### SCENARIO 2: CI reports the new scenarios without workflow changes
+### SCENARIO 2: Container suite collects the new scenarios with no Dockerfile change
 
 **Scenario ID**: GAME-INFRA-004.1-S2
 
 **GIVEN**
-* the CI workflow from GAME-INFRA-001.3
+* the `kata-tests` image is rebuilt after a commit that adds `tests/features/straights_and_flushes.feature`
 
 **WHEN**
-* a commit adding `features/straights_and_flushes.feature` is pushed
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* the workflow file is unchanged
-* the JUnit XML report contains GAME-STORY-004-S1 to S9
+* the pytest output contains GAME-STORY-004-S1 to S9
+* the `Dockerfile` is unchanged
 
 #### Deployment, data store, events and monitoring: no new work
 
-All reused from GAME-STORY-001 (GAME-INFRA-001.1, 001.3, 001.4). Data store
-and events remain not applicable (Ch 1.2, ADR-001, Ch 3.1). No logging
+Docker build, container test run, dependency installation, pytest discovery
+and CI (GAME-INFRA-001.1 to 001.5) are reused unchanged. Data store and
+events remain not applicable (Ch 1.2, ADR-001, Ch 3.1). No logging
 (Ch 8.6).
 
 ---
@@ -2287,7 +2377,7 @@ face cards spelled out)
 
 ### Implementation order
 
-1. GAME-INFRA-004.1: add `features/straights_and_flushes.feature`
+1. GAME-INFRA-004.1: add `tests/features/straights_and_flushes.feature`
 2. GAME-BE-004.1: extend `ranker` to classify Straight, detect the wheel, and reject wrap-arounds
 3. GAME-BE-004.2: extend `ranker` to classify Flush
 4. GAME-BE-004.3: extend the primary-rank table in `ranker`
@@ -2310,8 +2400,8 @@ face cards spelled out)
 | GAME-STORY-004-S7 | GAME-STORY-004 | QS-3 | exact output line `Tie.` |
 | GAME-STORY-004-S8 | GAME-STORY-004 | ADR-006, R-1 | exact output line; Ace wins as high card |
 | GAME-STORY-004-S9 | GAME-STORY-004 | Ch 12, ADR-006 | exact output line; Ace is high not low |
-| GAME-INFRA-004.1-S1 | GAME-INFRA-004.1 | Ch 8.5, OC-2 | scenarios collected; earlier pass |
-| GAME-INFRA-004.1-S2 | GAME-INFRA-004.1 | Ch 7.3 | workflow unchanged; IDs in report |
+| GAME-INFRA-004.1-S1 | GAME-INFRA-004.1 | Ch 8.5, OC-2, Ch 7.5 | tests/features/straights_and_flushes.feature collected; earlier pass |
+| GAME-INFRA-004.1-S2 | GAME-INFRA-004.1 | Ch 7.5 | Dockerfile unchanged; IDs in output |
 | GAME-BE-004.1-S1 | GAME-BE-004.1 | Ch 12, Ch 8.1 | STRAIGHT; key (8,7,6,5,4) |
 | GAME-BE-004.1-S2 | GAME-BE-004.1 | ADR-006, Ch 8.1 | STRAIGHT; key (5,4,3,2,1) |
 | GAME-BE-004.1-S3 | GAME-BE-004.1 | ADR-006, R-1 | HIGH_CARD; key (14,13,4,3,2) |
@@ -2497,40 +2587,42 @@ SO THAT they run with the rest of the suite and appear separately in the test re
 ```
 
 **Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
-OC-2, QS-5, Ch 7.3 CI runner (Artefacts)
+OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 
 ### SCENARIO 1: Straight flush and royal flush scenarios are collected alongside earlier ones
 
 **Scenario ID**: GAME-INFRA-005.1-S1
 
 **GIVEN**
-* `features/straight_flushes.feature` contains GAME-STORY-005-S1 to S7
+* `tests/features/straight_flushes.feature` contains GAME-STORY-005-S1 to S7
+* the `kata-tests` image has been rebuilt
 
 **WHEN**
-* `pytest` is run from the repository root
+* `docker run --rm kata-tests` is run
 
 **THEN**
 * the seven scenarios are collected and reported by their names
 * all earlier GAME-STORY scenarios still pass
 
-### SCENARIO 2: CI reports the new scenarios without workflow changes
+### SCENARIO 2: Container suite collects the new scenarios with no Dockerfile change
 
 **Scenario ID**: GAME-INFRA-005.1-S2
 
 **GIVEN**
-* the CI workflow from GAME-INFRA-001.3
+* the `kata-tests` image is rebuilt after a commit that adds `tests/features/straight_flushes.feature`
 
 **WHEN**
-* a commit adding `features/straight_flushes.feature` is pushed
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* the workflow file is unchanged
-* the JUnit XML report contains GAME-STORY-005-S1 to S7
+* the pytest output contains GAME-STORY-005-S1 to S7
+* the `Dockerfile` is unchanged
 
 #### Deployment, data store, events and monitoring: no new work
 
-All reused from GAME-STORY-001 (GAME-INFRA-001.1, 001.3, 001.4). Data store
-and events remain not applicable (Ch 1.2, ADR-001, Ch 3.1). No logging
+Docker build, container test run, dependency installation, pytest discovery
+and CI (GAME-INFRA-001.1 to 001.5) are reused unchanged. Data store and
+events remain not applicable (Ch 1.2, ADR-001, Ch 3.1). No logging
 (Ch 8.6).
 
 ---
@@ -2776,7 +2868,7 @@ format: no colon or reason; face cards and Ten spelled out per existing rules)
 
 ### Implementation order
 
-1. GAME-INFRA-005.1: add `features/straight_flushes.feature`
+1. GAME-INFRA-005.1: add `tests/features/straight_flushes.feature`
 2. GAME-BE-005.1: extend `ranker` to classify Straight Flush and Royal Flush, Royal Flush checked first
 3. GAME-BE-005.2: extend the primary-rank table in `ranker`
 4. GAME-BE-005.3: extend `comparator` for Straight Flush and Royal Flush
@@ -2796,8 +2888,8 @@ format: no colon or reason; face cards and Ten spelled out per existing rules)
 | GAME-STORY-005-S5 | GAME-STORY-005 | QS-3 | exact output line `Tie.` |
 | GAME-STORY-005-S6 | GAME-STORY-005 | ADR-006, Ch 12 | exact output line |
 | GAME-STORY-005-S7 | GAME-STORY-005 | ADR-006 | exact output line |
-| GAME-INFRA-005.1-S1 | GAME-INFRA-005.1 | Ch 8.5, OC-2 | scenarios collected; earlier pass |
-| GAME-INFRA-005.1-S2 | GAME-INFRA-005.1 | Ch 7.3 | workflow unchanged; IDs in report |
+| GAME-INFRA-005.1-S1 | GAME-INFRA-005.1 | Ch 8.5, OC-2, Ch 7.5 | tests/features/straight_flushes.feature collected; earlier pass |
+| GAME-INFRA-005.1-S2 | GAME-INFRA-005.1 | Ch 7.5 | Dockerfile unchanged; IDs in output |
 | GAME-BE-005.1-S1 | GAME-BE-005.1 | Ch 12, Ch 8.1 | STRAIGHT_FLUSH; key (9,8,7,6,5) |
 | GAME-BE-005.1-S2 | GAME-BE-005.1 | ADR-004, QS-2 | ROYAL_FLUSH; key () |
 | GAME-BE-005.1-S3 | GAME-BE-005.1 | ADR-004, R-2 | STRAIGHT_FLUSH not ROYAL_FLUSH; key (13,12,11,10,9) |
