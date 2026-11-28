@@ -179,3 +179,43 @@ all other straights.
 - The tiebreaker key for a wheel is `(5, 4, 3, 2, 1)`, not `(14, 5, 4, 3, 2)`.
 - Tests must include at least one Ace-low straight scenario and one that confirms
   it loses to 2-3-4-5-6.
+
+---
+
+## ADR-007: Use a Docker Image as the Build and Test Environment
+
+**Status:** Accepted (supersedes the earlier "no release artefact, run with the
+local Python interpreter" approach in Chapter 7)
+
+**Context:**
+Tests were originally run with a local Python 3.12 virtual environment, on both
+the developer workstation and the CI runner. That makes results depend on how
+each machine is set up ("works on my machine"), and the course requires the
+kata to build and test with `docker build` + `docker run`.
+
+**Decision:**
+Build and test the kata inside a Docker image defined by the `Dockerfile` in
+the project root (`python:3.12-slim`, dependencies from `requirements.txt`).
+The image's default command runs `pytest`; the container's exit code is the
+test result. The same image is used locally, by the `docker-test` pre-commit
+hook and by the GitHub Actions workflow. The image is not pushed to a registry.
+
+**Rationale:**
+- One environment everywhere: the same base image, Python version and pinned
+  dependencies on every machine.
+- CI stays trivial: the workflow only builds and runs the image.
+- Cached layers keep rebuilds fast when only source or tests change.
+- Alternatives considered:
+  - *Virtual environment on each machine*: lighter, but environments drift and
+    CI has to repeat the setup steps.
+  - *Publishing a wheel or a registry image*: not needed; nothing consumes the
+    kata as a package.
+
+**Consequences:**
+- Docker is the only required tool on a developer machine (QS-8); a local
+  virtual environment remains optional (Ch 7.4).
+- Every file the tests need must be copied into the image; keeping feature
+  files under `tests/` avoids extra configuration (Ch 8.5).
+- `src/` must be on the import path inside the image (`PYTHONPATH=/app/src`,
+  Ch 5.5).
+- Code style checks run in the pre-commit hooks, not in the image (Ch 8.7).

@@ -16,11 +16,48 @@ The shared vocabulary and type system used by every module:
 | `Hand` | frozen `dataclass` | A player name and a `tuple[Card, ...]` of exactly 5 cards. |
 | `HandCategory` | `IntEnum` (1-10) | Ten hand categories in rank order: `HIGH_CARD = 1`, `PAIR = 2`, `TWO_PAIRS = 3`, `THREE_OF_A_KIND = 4`, `STRAIGHT = 5`, `FLUSH = 6`, `FULL_HOUSE = 7`, `FOUR_OF_A_KIND = 8`, `STRAIGHT_FLUSH = 9`, `ROYAL_FLUSH = 10`. |
 | `RankedHand` | frozen `dataclass` | A `Hand` annotated with its `HandCategory` and a tiebreaker key `tuple[int, ...]`. |
-| `Result` | frozen `dataclass` | Holds the winner's name and the winning `HandCategory` with reason, or a tie flag. |
+| `Result` | frozen `dataclass` | The winner's name, the winning `HandCategory`, `reason` (`tuple[Rank, ...]`) and `kicker` (`Rank` or `None`), or a tie flag. See "Result reason and kicker" below. |
 
 All domain types live in `card` and `hand`; `HandCategory`, `RankedHand`, and
 `Result` live in `ranker` and `comparator` respectively. No module outside the
 domain layer re-defines these types.
+
+### Result reason and kicker
+
+The comparator computes why the winner won; the formatter only turns it into
+text (TD-3). `Result` holds `Rank` values, never text.
+
+Each tiebreaker key (Ch 4.4) starts with the category's *primary* ranks, the
+ranks that make the combination, followed by kickers:
+
+| Category | Primary ranks at the start of the key |
+|----------|----------------------------------------|
+| High Card, Flush | 0 (every card is a kicker) |
+| Pair, Three of a Kind, Four of a Kind, Straight, Straight Flush | 1 |
+| Two Pairs, Full House | 2 |
+| Royal Flush | 0 (empty key) |
+
+This table lives in `ranker` next to the key definitions; the comparator only
+reads it, so it holds no poker rules of its own (Ch 5.3).
+
+- `reason`: the winner's primary ranks. For a category with 0 primary ranks, it
+  is the winner's rank at the first difference between the keys, or the
+  winner's highest card when the categories differ. A Royal Flush's reason is
+  always `()`.
+- `kicker`: the winner's rank at the first difference when that difference
+  falls after the primary ranks; otherwise `None`. Always `None` for categories
+  with 0 primary ranks.
+
+The formatter writes `<category>: <reason>`, then `, high card: <kicker>` when
+`kicker` is set. Two primary ranks are written `<high> and <low>` for Two Pairs
+and `<three> over <pair>` for Full House. A Royal Flush is written as
+`royal flush` with no colon. Examples:
+
+| Game | `reason`, `kicker` | Output |
+|------|--------------------|--------|
+| Full House beats Flush (Ch 6.1) | `(FOUR, TWO)`, `None` | `Black wins. - with full house: 4 over 2` |
+| High Card decided by the second card | `(NINE,)`, `None` | `Black wins. - with high card: 9` |
+| Both a pair of 5s, decided by a King | `(FIVE,)`, `KING` | `Black wins. - with pair: 5, high card: King` |
 
 ## 8.2 Error Handling
 
@@ -75,8 +112,11 @@ Every component is independently testable because:
 - Dependencies are passed in, not imported as singletons.
 - `cli` is the only module that touches stdin/stdout; it is tested via subprocess
   or by dependency-injecting a string buffer.
-- Gherkin feature files in `features/` express acceptance criteria; step
-  definitions in `tests/` wire them to the public API.
+- Gherkin feature files in `tests/features/` express acceptance criteria; step
+  definitions in `tests/` wire them to the public API. Keeping feature files
+  under `tests/` means the Docker image (`COPY tests/ tests/`), the CI path
+  filter (`tests/**`) and the `docker-test` pre-commit hook pick them up
+  without extra configuration.
 
 ## 8.6 Logging
 
@@ -87,7 +127,9 @@ kata.
 
 ## 8.7 Code Style Enforcement
 
-Enforced automatically in CI on every commit:
+Enforced automatically by the pre-commit hooks (`.pre-commit-config.yaml`) on
+every commit. CI does not repeat these checks; it builds the Docker image and
+runs the tests (Ch 7.3).
 
 | Tool | Purpose | Configuration |
 |------|---------|---------------|
