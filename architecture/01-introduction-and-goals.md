@@ -56,4 +56,4 @@ The top quality goals, in priority order:
 |------|-------------|
 | **Developer / kata practitioner** | A clean, working solution that demonstrates good TDD and domain-modelling habits. |
 | **Code reviewer** | Clear separation between parsing, domain logic, and I/O; readable test scenarios. |
-| **CI pipeline** | `pytest` exits 0 on a green suite; runs in under a few seconds with no external dependencies. |
+| **CI pipeline** | `docker run --rm kata-tests` (pytest inside the container) exits 0 on a green suite; the tests make no external service calls. |

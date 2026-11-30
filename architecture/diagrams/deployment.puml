@@ -6,17 +6,17 @@ title Poker Hands - Deployment Diagram
 
 LAYOUT_WITH_LEGEND()
 
-Deployment_Node(devMachine, "Developer Workstation", "Linux / macOS / Windows + WSL") {
-    Deployment_Node(venv, "Python 3.12 Virtual Environment", ".venv") {
-        Container(cli, "Poker Hands CLI", "Python 3.12", "Runs as a local process: reads stdin, writes stdout.")
-        Container(testSuite, "Test Suite", "pytest + pytest-bdd", "Executes Gherkin scenarios and unit tests against the CLI components.")
+Deployment_Node(devMachine, "Developer Workstation", "Linux / macOS / Windows + WSL, Docker") {
+    Deployment_Node(devContainer, "Docker container", "kata-tests image, python:3.12-slim") {
+        Container(cli, "Poker Hands CLI", "Python 3.12", "Runs in the container: reads stdin, writes stdout.")
+        Container(testSuite, "Test Suite", "pytest + pytest-bdd", "Default command of the image; also run by the docker-test pre-commit hook.")
     }
 }
 
 Deployment_Node(ciRunner, "CI Runner", "GitHub Actions / Ubuntu latest") {
-    Deployment_Node(ciVenv, "Python 3.12 Virtual Environment", ".venv") {
-        Container(ciCli, "Poker Hands CLI", "Python 3.12", "Installed from source; exercised by the test suite.")
-        Container(ciTests, "Test Suite", "pytest + pytest-bdd", "Runs ruff, black, isort, then pytest on every push.")
+    Deployment_Node(ciContainer, "Docker container", "kata-tests image, python:3.12-slim") {
+        Container(ciCli, "Poker Hands CLI", "Python 3.12", "Copied into the image from src/; exercised by the test suite.")
+        Container(ciTests, "Test Suite", "pytest + pytest-bdd", "Default command of the image: docker run --rm kata-tests.")
     }
 }
 
