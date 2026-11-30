@@ -1,3 +1,4 @@
+import dataclasses
 from enum import IntEnum
 
 
@@ -15,3 +16,16 @@ class Rank(IntEnum):
     QUEEN = 12
     KING = 13
     ACE = 14
+
+
+class Suit(IntEnum):
+    CLUBS = 1
+    DIAMONDS = 2
+    HEARTS = 3
+    SPADES = 4
+
+
+@dataclasses.dataclass(frozen=True)
+class Card:
+    rank: Rank
+    suit: Suit
