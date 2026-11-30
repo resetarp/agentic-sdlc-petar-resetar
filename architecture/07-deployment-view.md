@@ -3,9 +3,10 @@
 ## 7.1 Overview
 
 Poker Hands is a local CLI tool. There is no server, no cloud infrastructure,
-and no network dependency. Deployment means installing Python and the test
-toolchain on a developer's machine or a CI runner, then running the program
-directly.
+and no network dependency. Deployment means building the Docker image from the
+project's `Dockerfile` and running it, on a developer's machine or a CI runner
+(Section 7.5, ADR-007). The image runs the test suite by default and can also
+run the program.
 
 ## 7.2 Deployment Diagram
 
@@ -31,12 +32,15 @@ PlantUML source: [diagrams/deployment.puml](diagrams/deployment.puml)
 | Attribute | Detail |
 |-----------|--------|
 | OS | Ubuntu latest (or equivalent) |
-| Python | 3.12 (pinned in workflow matrix) |
-| Steps | Install dev dependencies → `ruff` → `black` → `isort` → `pytest` |
-| Artefacts | Test report (JUnit XML); no build artefacts, no deployable image |
+| Python | 3.12, inside the Docker image (`python:3.12-slim`); not installed on the runner |
+| Steps | `docker build -t kata-tests .` → verify image → `docker run --rm kata-tests` (pytest inside the container) |
+| Artefacts | Docker image (built per run, not pushed); test output in the job log |
 | Network access | None required at runtime; package install uses PyPI |
 
 ## 7.4 Installation Steps
+
+The only required setup is Docker (Section 7.5). The virtual environment below
+is optional, for fast feedback and editor tooling on the developer workstation.
 
 ```bash
 # 1. Clone the repository
@@ -57,8 +61,25 @@ pytest
 python3 -m poker_hands
 ```
 
-## 7.5 No Release Artefact
+## 7.5 Docker Image as the Build and Test Environment
 
-The kata produces no deployable artefact (no Docker image, no wheel published
-to PyPI, no lambda package). The runnable output is the source tree itself,
-executed directly with the Python interpreter.
+The kata's only build artefact is a Docker image, built from the `Dockerfile`
+in the project root (`python:3.12-slim`, dependencies from `requirements.txt`).
+The image encapsulates the build and test environment so that tests behave the
+same on a developer workstation, in the `docker-test` pre-commit hook and on
+the CI runner.
+
+```bash
+# Build the image and run the test suite inside it
+docker build -t kata-tests .
+docker run --rm kata-tests
+
+# Run the program inside the container
+echo "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH" | \
+  docker run --rm -i kata-tests python3 -m poker_hands
+```
+
+The image's default command runs `pytest`; the container's exit code is the
+test result. The image is built locally and in CI only. It is not pushed to a
+registry, and no other artefact is released (no wheel published to PyPI, no
+cloud deployment such as Lambda, SAM or CloudFormation).

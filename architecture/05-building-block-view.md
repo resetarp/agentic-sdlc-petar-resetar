@@ -61,7 +61,7 @@ PlantUML source: [diagrams/c4-component-cli.puml](diagrams/c4-component-cli.puml
 
 | Attribute | Detail |
 |-----------|--------|
-| Responsibility | Accepts two `RankedHand` values and returns a `Result`: the winning player's name or a tie indicator. |
+| Responsibility | Accepts two `RankedHand` values and returns a `Result`: the winning player's name, category, reason and kicker (as `Rank` values, Ch 8.1), or a tie indicator. |
 | Public interface | `compare(a: RankedHand, b: RankedHand) -> Result` |
 | Dependencies | `ranker` (for `RankedHand`, `HandCategory`) |
 | Key design rule | Comparison is a single tuple comparison `(category, tiebreaker_key)`. No poker rules live here. |
@@ -89,3 +89,15 @@ PlantUML source: [diagrams/c4-component-cli.puml](diagrams/c4-component-cli.puml
 - `parser` depends on `card` and `hand` but on nothing downstream.
 - No circular dependencies are permitted.
 - Domain modules (`card`, `hand`) have zero dependencies; they can be tested without importing any other project module.
+
+## 5.5 Source Layout
+
+```
+src/poker_hands/        # the package; src/ is on the path (pyproject.toml
+  __init__.py           # pythonpath for pytest, PYTHONPATH=/app/src in Docker)
+  __main__.py           # calls cli.main(), so `python3 -m poker_hands` works
+  card.py  hand.py  parser.py  ranker.py  comparator.py  formatter.py  cli.py
+tests/
+  features/             # Gherkin .feature files (Ch 8.5)
+  test_*.py             # unit tests and pytest-bdd step definitions
+```

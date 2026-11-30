@@ -171,42 +171,44 @@ SO THAT they run with the rest of the suite and appear separately in the test re
 ```
 
 **Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
-OC-2, QS-5, Ch 7.3 CI runner (Artefacts)
+OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 
 ### SCENARIO 1: Malformed-input scenarios are collected alongside the GAME ones
 
 **Scenario ID**: INPUT-INFRA-001.1-S1
 
 **GIVEN**
-* `features/malformed_input.feature` contains INPUT-STORY-001-S1 to S7
+* `tests/features/malformed_input.feature` contains INPUT-STORY-001-S1 to S7
+* the `kata-tests` image has been rebuilt
 
 **WHEN**
-* `pytest` is run from the repository root
+* `docker run --rm kata-tests` is run
 
 **THEN**
 * the seven scenarios are collected and reported by their names
 * all GAME-STORY scenarios still pass
 
-### SCENARIO 2: CI reports the new scenarios without workflow changes
+### SCENARIO 2: Container suite collects the new scenarios with no Dockerfile change
 
 **Scenario ID**: INPUT-INFRA-001.1-S2
 
 **GIVEN**
-* the CI workflow from GAME-INFRA-001.3
+* the `kata-tests` image is rebuilt after a commit that adds `tests/features/malformed_input.feature`
 
 **WHEN**
-* a commit adding `features/malformed_input.feature` is pushed
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* the workflow file is unchanged
-* the JUnit XML report contains INPUT-STORY-001-S1 to S7
+* the pytest output contains INPUT-STORY-001-S1 to S7
+* the `Dockerfile` is unchanged
 
 #### Deployment, data store, events and monitoring: no new work
 
-Deployment (GAME-INFRA-001.1), CI (GAME-INFRA-001.3) and the test report
-(GAME-INFRA-001.4) are reused unchanged. Data store and events remain not
-applicable (Ch 1.2 Out of scope, ADR-001, Ch 3.1). There is no logging
-(Ch 8.6): the error line on stdout is the only report of a bad line.
+Docker build, container test run, dependency installation, pytest discovery
+and CI (GAME-INFRA-001.1 to 001.5) are reused unchanged. Data store and
+events remain not applicable (Ch 1.2 Out of scope, ADR-001, Ch 3.1).
+There is no logging (Ch 8.6): the error line on stdout is the only report of
+a bad line.
 
 ---
 
@@ -430,7 +432,7 @@ SO THAT I can see at once what was wrong with my input
 
 ### Implementation order
 
-1. INPUT-INFRA-001.1: add `features/malformed_input.feature`
+1. INPUT-INFRA-001.1: add `tests/features/malformed_input.feature`
 2. INPUT-BE-001.1 to 001.4: parser rules 1 to 4 (Ch 8.3), in that order
 3. INPUT-FE-001.1: error line in `cli`
 4. INPUT-STORY-001-S1 to S7 end to end, plus all GAME-STORY scenarios as regression
@@ -446,8 +448,8 @@ SO THAT I can see at once what was wrong with my input
 | INPUT-STORY-001-S5 | INPUT-STORY-001 | Ch 8.3 rule 4, R-3 | one line; prefix; card named |
 | INPUT-STORY-001-S6 | INPUT-STORY-001 | Ch 8.3 rule 4, Ch 8.2 | one line; prefix; card and both players named |
 | INPUT-STORY-001-S7 | INPUT-STORY-001 | Ch 8.3 rule 1, FR-1 | one line; prefix |
-| INPUT-INFRA-001.1-S1 | INPUT-INFRA-001.1 | Ch 8.5, OC-2 | scenarios collected; GAME still passes |
-| INPUT-INFRA-001.1-S2 | INPUT-INFRA-001.1 | Ch 7.3 | workflow unchanged; IDs in report |
+| INPUT-INFRA-001.1-S1 | INPUT-INFRA-001.1 | Ch 8.5, OC-2, Ch 7.5 | tests/features/malformed_input.feature collected; GAME still passes |
+| INPUT-INFRA-001.1-S2 | INPUT-INFRA-001.1 | Ch 7.5 | Dockerfile unchanged; IDs in output |
 | INPUT-BE-001.1-S1 | INPUT-BE-001.1 | Ch 8.3 rule 1 | ValueError |
 | INPUT-BE-001.1-S2 | INPUT-BE-001.1 | Ch 8.3 rule 1, Ch 3.3 | ValueError |
 | INPUT-BE-001.2-S1 | INPUT-BE-001.2 | Ch 8.2, TC-7 | ValueError naming `10D` |
@@ -613,40 +615,43 @@ SO THAT they run with the rest of the suite and appear separately in the test re
 ```
 
 **Architecture references**: Ch 4.5 Testing strategy, Ch 8.5 Testability,
-OC-2, QS-5, Ch 7.3 CI runner (Artefacts)
+OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 
 ### SCENARIO 1: Error-recovery scenarios are collected
 
 **Scenario ID**: INPUT-INFRA-002.1-S1
 
 **GIVEN**
-* `features/error_recovery.feature` contains INPUT-STORY-002-S1 to S6
+* `tests/features/error_recovery.feature` contains INPUT-STORY-002-S1 to S6
+* the `kata-tests` image has been rebuilt
 
 **WHEN**
-* `pytest` is run from the repository root
+* `docker run --rm kata-tests` is run
 
 **THEN**
 * the six scenarios are collected and reported by their names
 * all GAME-STORY and INPUT-STORY-001 scenarios still pass
 
-### SCENARIO 2: CI reports the new scenarios without workflow changes
+### SCENARIO 2: Container suite collects the new scenarios with no Dockerfile change
 
 **Scenario ID**: INPUT-INFRA-002.1-S2
 
 **GIVEN**
-* the CI workflow from GAME-INFRA-001.3
+* the `kata-tests` image is rebuilt after a commit that adds `tests/features/error_recovery.feature`
 
 **WHEN**
-* a commit adding `features/error_recovery.feature` is pushed
+* `docker run --rm kata-tests` is run
 
 **THEN**
-* the workflow file is unchanged
-* the JUnit XML report contains INPUT-STORY-002-S1 to S6
+* the pytest output contains INPUT-STORY-002-S1 to S6
+* the `Dockerfile` is unchanged
 
 #### Deployment, data store, events and monitoring: no new work
 
-Reused unchanged from GAME-STORY-001. Data store and events remain not
-applicable (Ch 1.2, ADR-001, Ch 3.1). No logging (Ch 8.6).
+Docker build, container test run, dependency installation, pytest discovery
+and CI (GAME-INFRA-001.1 to 001.5) are reused unchanged. Data store and
+events remain not applicable (Ch 1.2, ADR-001, Ch 3.1). No
+logging (Ch 8.6).
 
 ---
 
@@ -756,7 +761,7 @@ because Ch 8.2 requires it.
 
 ### Implementation order
 
-1. INPUT-INFRA-002.1: add `features/error_recovery.feature`
+1. INPUT-INFRA-002.1: add `tests/features/error_recovery.feature`
 2. INPUT-FE-002.1: per-line error handling and blank-line skipping in `cli`
 3. INPUT-FE-002.2: top-level handler for unexpected exceptions in `cli`
 4. INPUT-STORY-002-S1 to S6 end to end, plus all earlier scenarios as regression
@@ -771,8 +776,8 @@ because Ch 8.2 requires it.
 | INPUT-STORY-002-S4 | INPUT-STORY-002 | Ch 8.2 | no `Traceback` |
 | INPUT-STORY-002-S5 | INPUT-STORY-002 | Ch 8.2, Ch 5.3 cli | blank lines skipped; two lines |
 | INPUT-STORY-002-S6 | INPUT-STORY-002 | Ch 8.2, Ch 5.3 cli | exit status 0 |
-| INPUT-INFRA-002.1-S1 | INPUT-INFRA-002.1 | Ch 8.5, OC-2 | scenarios collected; earlier pass |
-| INPUT-INFRA-002.1-S2 | INPUT-INFRA-002.1 | Ch 7.3 | workflow unchanged; IDs in report |
+| INPUT-INFRA-002.1-S1 | INPUT-INFRA-002.1 | Ch 8.5, OC-2, Ch 7.5 | tests/features/error_recovery.feature collected; earlier pass |
+| INPUT-INFRA-002.1-S2 | INPUT-INFRA-002.1 | Ch 7.5 | Dockerfile unchanged; IDs in output |
 | INPUT-FE-002.1-S1 | INPUT-FE-002.1 | Ch 8.2 | two lines in order |
 | INPUT-FE-002.1-S2 | INPUT-FE-002.1 | Ch 8.2 | blank lines skipped |
 | INPUT-FE-002.2-S1 | INPUT-FE-002.2 | Ch 8.2, Ch 8.5 | `Error: boom` then `Tie.` |

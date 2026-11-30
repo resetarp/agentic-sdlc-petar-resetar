@@ -27,7 +27,9 @@ print a verdict. The solution strategy follows directly from that:
 
 ## 4.3 Decomposition Approach
 
-The system is decomposed into five modules that form a linear pipeline:
+The system is decomposed into five pipeline modules (`parser`, `ranker`,
+`comparator`, `formatter`, `cli`) built on two domain modules (`card`, `hand`),
+seven modules in total (ADR-002):
 
 ```
          stdin
