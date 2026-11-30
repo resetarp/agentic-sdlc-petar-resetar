@@ -16,6 +16,6 @@ def test_game_be_001_2_s1_a_valid_hand_is_built():
     # WHEN a Hand is constructed
     hand = Hand("Black", cards)
 
-    # THEN
+    # THEN the hand carries the player name and all five cards
     assert hand.player == "Black"
     assert len(hand.cards) == 5
