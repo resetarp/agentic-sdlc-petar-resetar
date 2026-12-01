@@ -21,6 +21,11 @@ def test_game_story_001_s2_equal_top_card_decided_by_next_card():
     """GAME-STORY-001-S2: Equal top card, decided by the next card (kata sample 3)"""
 
 
+@scenario(FEATURE, "GAME-STORY-001-S3 Same ranks in both hands is a tie")
+def test_game_story_001_s3_same_ranks_in_both_hands_is_a_tie():
+    """GAME-STORY-001-S3: Same ranks in both hands is a tie (kata sample 4)"""
+
+
 @given(
     parsers.parse('the program is started with "{command}"'),
     target_fixture="program",
