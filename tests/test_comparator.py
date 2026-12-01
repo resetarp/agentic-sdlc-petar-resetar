@@ -40,3 +40,17 @@ def test_game_be_001_5_s2_deciding_rank_is_first_that_differs():
     assert result.winner == "Black"
     assert result.reason == (Rank.NINE,)
     assert result.kicker is None
+
+
+def test_game_be_001_5_s3_equal_keys_produce_a_tie():
+    """GAME-BE-001.5-S3: Equal keys produce a tie"""
+    # GIVEN Black and White are both HIGH_CARD with key (13, 9, 5, 3, 2)
+    black = _ranked("Black", HandCategory.HIGH_CARD, (13, 9, 5, 3, 2))
+    white = _ranked("White", HandCategory.HIGH_CARD, (13, 9, 5, 3, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN the result is a tie with no winner
+    assert result.is_tie is True
+    assert result.winner is None
