@@ -31,3 +31,15 @@ def test_game_fe_001_1_s2_number_card_is_shown_as_a_digit():
 
     # THEN it returns "Black wins. - with high card: 9"
     assert output == "Black wins. - with high card: 9"
+
+
+def test_game_fe_001_1_s3_tie():
+    """GAME-FE-001.1-S3: Tie"""
+    # GIVEN a tie Result
+    result = Result(None, HandCategory.HIGH_CARD, (), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Tie."
+    assert output == "Tie."
