@@ -26,6 +26,11 @@ def test_game_story_001_s3_same_ranks_in_both_hands_is_a_tie():
     """GAME-STORY-001-S3: Same ranks in both hands is a tie (kata sample 4)"""
 
 
+@scenario(FEATURE, "GAME-STORY-001-S4 Decided by the lowest card")
+def test_game_story_001_s4_decided_by_the_lowest_card():
+    """GAME-STORY-001-S4: Decided by the lowest card"""
+
+
 @given(
     parsers.parse('the program is started with "{command}"'),
     target_fixture="program",
