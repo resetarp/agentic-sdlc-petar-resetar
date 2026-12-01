@@ -16,6 +16,11 @@ def test_game_story_001_s1_higher_top_card_wins():
     """GAME-STORY-001-S1: Higher top card wins (kata sample 1)"""
 
 
+@scenario(FEATURE, "GAME-STORY-001-S2 Equal top card decided by the next card")
+def test_game_story_001_s2_equal_top_card_decided_by_next_card():
+    """GAME-STORY-001-S2: Equal top card, decided by the next card (kata sample 3)"""
+
+
 @given(
     parsers.parse('the program is started with "{command}"'),
     target_fixture="program",
