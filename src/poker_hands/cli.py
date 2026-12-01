@@ -1,0 +1,20 @@
+"""Command-line entry point (Ch 5.3, Ch 8.2, Ch 8.5).
+
+Only `cli` writes to stdout. Dependencies (input and output streams)
+are passed in so the module can be tested with injected buffers.
+"""
+
+import sys
+
+from poker_hands.comparator import compare
+from poker_hands.formatter import format_result
+from poker_hands.parser import parse_line
+from poker_hands.ranker import rank_hand
+
+
+def main(stdin=sys.stdin, stdout=sys.stdout) -> None:
+    """Read game lines from stdin and write one verdict per line."""
+    for line in stdin:
+        black, white = parse_line(line)
+        result = compare(rank_hand(black), rank_hand(white))
+        print(format_result(result), file=stdout)
