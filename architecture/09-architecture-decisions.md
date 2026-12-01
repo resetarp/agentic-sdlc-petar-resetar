@@ -130,6 +130,12 @@ All input validation happens inside `parser`. Downstream modules (`ranker`,
 `comparator`, `formatter`) treat their inputs as guaranteed valid and perform no
 defensive checks.
 
+One rule is enforced by a domain type that `parser` constructs: the `Hand`
+constructor rejects any card count other than 5 with a `ValueError` naming the
+player and the count. `parser` lets that error propagate instead of checking the
+count again, so the rule is still checked exactly once, while `parser` is
+building its result.
+
 **Rationale:**
 - Validates once at the trust boundary; avoids scattered defensive code.
 - Keeps domain modules free of error-handling noise, making them easier to read
@@ -142,6 +148,8 @@ defensive checks.
 - `parser` must be comprehensive; any gap allows bad data to propagate silently.
 - Domain modules may use `assert` for internal invariants in debug mode, but
   must not rely on it for user-facing validation.
+- `Hand` is the one domain type that raises a user-facing `ValueError`. Its
+  message must stay in the Ch 8.2 wording, because `cli` prints it verbatim.
 
 ---
 

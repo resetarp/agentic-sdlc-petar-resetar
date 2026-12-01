@@ -46,7 +46,7 @@ PlantUML source: [diagrams/c4-component-cli.puml](diagrams/c4-component-cli.puml
 | Responsibility | Parses a raw input line into two `Hand` instances. |
 | Public interface | `parse_line(line: str) -> tuple[Hand, Hand]` |
 | Dependencies | `card`, `hand` |
-| Key design rule | Raises `ValueError` with a descriptive message on any malformed input (wrong card count, unknown rank/suit token, a card appearing twice within a hand or across both hands). |
+| Key design rule | Raises `ValueError` with a descriptive message on any malformed input (unknown rank/suit token, a card appearing twice within a hand or across both hands). A wrong card count is reported by the `Hand` constructor while `parser` builds the hand; `parser` lets that `ValueError` propagate and does not check the count itself. |
 
 ### `ranker` - Hand classification
 
