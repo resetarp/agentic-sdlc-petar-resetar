@@ -24,14 +24,10 @@ def _rank_name(rank: Rank) -> str:
     return _RANK_NAMES.get(rank, str(int(rank)))
 
 
-def _format_ranks(ranks: tuple[Rank, ...]) -> str:
-    return " and ".join(_rank_name(r) for r in ranks)
-
-
 def format_result(result: Result) -> str:
     """Format a Result in the kata's exact wording."""
     if result.is_tie:
         return "Tie."
 
     category = _CATEGORY_NAMES[result.category]
-    return f"{result.winner} wins. - with {category}: {_format_ranks(result.reason)}"
+    return f"{result.winner} wins. - with {category}: {_rank_name(result.reason[0])}"
