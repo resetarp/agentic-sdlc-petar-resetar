@@ -18,3 +18,16 @@ def test_game_fe_001_1_s1_face_card_is_spelled_out():
 
     # THEN it returns "White wins. - with high card: Ace"
     assert output == "White wins. - with high card: Ace"
+
+
+def test_game_fe_001_1_s2_number_card_is_shown_as_a_digit():
+    """GAME-FE-001.1-S2: Number card is shown as a digit"""
+    # GIVEN a Result with winner "Black", category HIGH_CARD and reason
+    # (Rank.NINE,)
+    result = _high_card_result("Black", (Rank.NINE,))
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with high card: 9"
+    assert output == "Black wins. - with high card: 9"
