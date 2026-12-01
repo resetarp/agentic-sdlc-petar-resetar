@@ -43,3 +43,16 @@ def test_game_fe_001_1_s3_tie():
 
     # THEN it returns "Tie."
     assert output == "Tie."
+
+
+def test_game_fe_001_1_s4_ten_is_shown_as_10():
+    """GAME-FE-001.1-S4: Ten is shown as 10"""
+    # GIVEN a Result with winner "Black", category HIGH_CARD and reason
+    # (Rank.TEN,)
+    result = _high_card_result("Black", (Rank.TEN,))
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with high card: 10"
+    assert output == "Black wins. - with high card: 10"
