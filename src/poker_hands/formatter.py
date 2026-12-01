@@ -34,7 +34,4 @@ def format_result(result: Result) -> str:
         return "Tie."
 
     category = _CATEGORY_NAMES[result.category]
-    text = f"{result.winner} wins. - with {category}: {_format_ranks(result.reason)}"
-    if result.kicker is not None:
-        text += f", high card: {_rank_name(result.kicker)}"
-    return text
+    return f"{result.winner} wins. - with {category}: {_format_ranks(result.reason)}"
