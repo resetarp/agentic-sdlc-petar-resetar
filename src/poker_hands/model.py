@@ -3,7 +3,7 @@
 import dataclasses
 from enum import IntEnum
 
-from poker_hands.hand import Hand
+from poker_hands.card import Rank
 
 
 class HandCategory(IntEnum):
@@ -21,10 +21,18 @@ class HandCategory(IntEnum):
 
 @dataclasses.dataclass(frozen=True)
 class RankedHand:
-    hand: Hand
+    player: str
     category: HandCategory
     tiebreaker_key: tuple[int, ...]
 
+
+@dataclasses.dataclass(frozen=True)
+class Result:
+    winner: str | None
+    category: HandCategory
+    reason: tuple[Rank, ...]
+    kicker: Rank | None
+
     @property
-    def player(self) -> str:
-        return self.hand.player
+    def is_tie(self) -> bool:
+        return self.winner is None
