@@ -10,3 +10,8 @@ class Hand:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "cards", tuple(self.cards))
+        if len(self.cards) != 5:
+            raise ValueError(
+                f"{self.player} hand must contain exactly 5 cards, "
+                f"got {len(self.cards)}"
+            )
