@@ -1,0 +1,6 @@
+Feature: GAME-STORY-001 Decide the winner by high card
+
+  Scenario: GAME-STORY-001-S1 Higher top card wins
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH" is sent on stdin
+    Then stdout contains exactly "White wins. - with high card: Ace"
