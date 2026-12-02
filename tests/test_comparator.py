@@ -131,3 +131,18 @@ def test_game_be_001_5_s3_equal_keys_produce_a_tie():
     # THEN the result is a tie with no winner
     assert result.is_tie is True
     assert result.winner is None
+
+
+def test_game_be_002_4_s5_identical_two_pairs_hands_are_a_tie():
+    """GAME-BE-002.4-S5: Identical Two Pairs hands are a tie"""
+    # GIVEN Black is TWO_PAIRS with key (9, 5, 13) and White is
+    # TWO_PAIRS with key (9, 5, 13)
+    black = _ranked("Black", HandCategory.TWO_PAIRS, (9, 5, 13))
+    white = _ranked("White", HandCategory.TWO_PAIRS, (9, 5, 13))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN the result is a tie with no winner
+    assert result.is_tie is True
+    assert result.winner is None
