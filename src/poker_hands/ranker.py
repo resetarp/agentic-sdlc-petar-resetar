@@ -19,6 +19,16 @@ class HandCategory(IntEnum):
     ROYAL_FLUSH = 10
 
 
+#: How many primary ranks start each category's tiebreaker key (Ch 4.4).
+#: The comparator reads this to tell a primary rank from a kicker;
+#: higher categories are added by the stories that classify them.
+PRIMARY_RANKS: dict[HandCategory, int] = {
+    HandCategory.HIGH_CARD: 0,
+    HandCategory.PAIR: 1,
+    HandCategory.TWO_PAIRS: 2,
+}
+
+
 @dataclasses.dataclass(frozen=True)
 class RankedHand:
     player: str

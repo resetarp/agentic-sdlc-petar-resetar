@@ -1,6 +1,22 @@
 from poker_hands.card import Card, Rank, Suit
 from poker_hands.hand import Hand
-from poker_hands.ranker import HandCategory, rank_hand
+from poker_hands.ranker import PRIMARY_RANKS, HandCategory, rank_hand
+
+
+def test_game_be_002_3_s1_table_covers_the_categories_built_so_far():
+    """GAME-BE-002.3-S1: Table covers the categories built so far"""
+    # GIVEN the primary-rank table in ranker
+    # WHEN it is read for HIGH_CARD, PAIR and TWO_PAIRS
+    # THEN the values are 0, 1 and 2
+    assert PRIMARY_RANKS[HandCategory.HIGH_CARD] == 0
+    assert PRIMARY_RANKS[HandCategory.PAIR] == 1
+    assert PRIMARY_RANKS[HandCategory.TWO_PAIRS] == 2
+    # and no higher category has an entry yet (GAME-STORY-003 to 005)
+    assert set(PRIMARY_RANKS) == {
+        HandCategory.HIGH_CARD,
+        HandCategory.PAIR,
+        HandCategory.TWO_PAIRS,
+    }
 
 
 def _hand(cards):
