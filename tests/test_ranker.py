@@ -89,6 +89,29 @@ def test_game_be_002_1_s1_pair_classified_with_correct_key():
     assert ranked.tiebreaker_key == (5, 13, 8, 3)
 
 
+def test_game_be_002_1_s3_pair_is_not_misclassified_as_two_pairs_or_high_card():
+    """GAME-BE-002.1-S3: Pair is not misclassified as Two Pairs or High Card"""
+    # GIVEN a Hand built directly with KC KH 3D 5S 8C
+    # (exactly one pair of Kings)
+    hand = _hand(
+        [
+            Card(Rank.KING, Suit.CLUBS),
+            Card(Rank.KING, Suit.HEARTS),
+            Card(Rank.THREE, Suit.DIAMONDS),
+            Card(Rank.FIVE, Suit.SPADES),
+            Card(Rank.EIGHT, Suit.CLUBS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is PAIR, not TWO_PAIRS or HIGH_CARD,
+    # and the tiebreaker key is (13, 8, 5, 3)
+    assert ranked.category == HandCategory.PAIR
+    assert ranked.tiebreaker_key == (13, 8, 5, 3)
+
+
 def test_game_be_002_1_s2_kickers_are_ordered_highest_to_lowest():
     """GAME-BE-002.1-S2: Kickers are ordered highest to lowest"""
     # GIVEN a Hand built directly with 7H 7D 2S JC 9H
