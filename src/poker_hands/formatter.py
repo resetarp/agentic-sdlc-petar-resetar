@@ -32,4 +32,7 @@ def format_result(result: Result) -> str:
         return "Tie."
 
     category = _CATEGORY_NAMES[result.category]
-    return f"{result.winner} wins. - with {category}: {_rank_name(result.reason[0])}"
+    verdict = f"{result.winner} wins. - with {category}: {_rank_name(result.reason[0])}"
+    if result.kicker is not None:
+        verdict += f", high card: {_rank_name(result.kicker)}"
+    return verdict
