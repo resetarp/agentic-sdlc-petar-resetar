@@ -44,4 +44,12 @@ def rank_hand(hand: Hand) -> RankedHand:
             HandCategory.PAIR,
             (pair, *kickers),
         )
+    if len(pair_ranks) == 2:
+        high, low = pair_ranks
+        kicker = next(rank for rank in ranks if rank != high and rank != low)
+        return RankedHand(
+            hand.player,
+            HandCategory.TWO_PAIRS,
+            (high, low, kicker),
+        )
     return RankedHand(hand.player, HandCategory.HIGH_CARD, tuple(ranks))
