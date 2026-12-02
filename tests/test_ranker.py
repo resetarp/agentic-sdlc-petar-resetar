@@ -65,3 +65,25 @@ def test_game_be_001_4_s2_card_order_in_the_input_does_not_matter():
     reference = _full_ranks()
     assert ranked.category == reference.category
     assert ranked.tiebreaker_key == reference.tiebreaker_key
+
+
+def test_game_be_002_1_s1_pair_classified_with_correct_key():
+    """GAME-BE-002.1-S1: Pair classified with correct key"""
+    # GIVEN a Hand built directly with 5S 5H KD 8C 3H
+    # (pair of 5s, kickers K=13, 8, 3)
+    hand = _hand(
+        [
+            Card(Rank.FIVE, Suit.SPADES),
+            Card(Rank.FIVE, Suit.HEARTS),
+            Card(Rank.KING, Suit.DIAMONDS),
+            Card(Rank.EIGHT, Suit.CLUBS),
+            Card(Rank.THREE, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is PAIR and the tiebreaker key is (5, 13, 8, 3)
+    assert ranked.category == HandCategory.PAIR
+    assert ranked.tiebreaker_key == (5, 13, 8, 3)

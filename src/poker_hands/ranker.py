@@ -33,4 +33,15 @@ def rank_hand(hand: Hand) -> RankedHand:
     descending order.
     """
     ranks = sorted((int(card.rank) for card in hand.cards), reverse=True)
+    pair_ranks = sorted(
+        {rank for rank in ranks if ranks.count(rank) == 2}, reverse=True
+    )
+    if len(pair_ranks) == 1:
+        pair = pair_ranks[0]
+        kickers = [rank for rank in ranks if rank != pair]
+        return RankedHand(
+            hand.player,
+            HandCategory.PAIR,
+            (pair, *kickers),
+        )
     return RankedHand(hand.player, HandCategory.HIGH_CARD, tuple(ranks))
