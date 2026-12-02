@@ -167,6 +167,28 @@ def test_game_be_002_4_s5_identical_two_pairs_hands_are_a_tie():
     assert result.winner is None
 
 
+def test_comparator_category_precedes_tie_check():
+    """Bug fix: category must be compared before the tie-key shortcut.
+
+    When keys are equal but categories differ, the higher category must win.
+    Current code returns a Tie because it checks key equality first.
+    """
+    # GIVEN Black is HIGH_CARD with key (13, 9, 5, 3, 2) and
+    # White is PAIR with the same key (13, 9, 5, 3, 2)
+    black = _ranked("Black", HandCategory.HIGH_CARD, (13, 9, 5, 3, 2))
+    white = _ranked("White", HandCategory.PAIR, (13, 9, 5, 3, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN White wins at the higher category PAIR, reason is White's
+    # primary rank (the pair rank, 9 is first key entry for PAIR), and
+    # since the game was decided by category alone there is no kicker
+    assert result.winner == "White"
+    assert result.category == HandCategory.PAIR
+    assert result.kicker is None
+
+
 def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
     """GAME-BE-002.4-S7: Two Pairs decided by the lower pair is not a kicker"""
     # GIVEN Black is TWO_PAIRS with key (13, 5, 3) (Kings and 5s,

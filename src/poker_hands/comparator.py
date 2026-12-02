@@ -35,9 +35,6 @@ def _primary_reason(winner: RankedHand, diff: int, primary: int) -> tuple[Rank, 
 
 def compare(black: RankedHand, white: RankedHand) -> Result:
     """Return the Result naming the winner and the deciding rank(s)."""
-    if black.tiebreaker_key == white.tiebreaker_key:
-        return Result(None, black.category, (), None)
-
     if black.category != white.category:
         # Categories differ: the higher category wins on category
         # alone; the reason is the winner's primary ranks (or the
@@ -46,6 +43,9 @@ def compare(black: RankedHand, white: RankedHand) -> Result:
         primary = PRIMARY_RANKS[winner.category]
         reason = _primary_reason(winner, 0, primary)
         return Result(winner.player, winner.category, reason, None)
+
+    if black.tiebreaker_key == white.tiebreaker_key:
+        return Result(None, black.category, (), None)
 
     winner = black if black.tiebreaker_key > white.tiebreaker_key else white
     diff = next(
