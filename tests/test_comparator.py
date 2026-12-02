@@ -165,3 +165,24 @@ def test_game_be_002_4_s5_identical_two_pairs_hands_are_a_tie():
     # THEN the result is a tie with no winner
     assert result.is_tie is True
     assert result.winner is None
+
+
+def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
+    """GAME-BE-002.4-S7: Two Pairs decided by the lower pair is not a kicker"""
+    # GIVEN Black is TWO_PAIRS with key (13, 5, 3) (Kings and 5s,
+    # kicker 3) and White is TWO_PAIRS with key (13, 4, 14) (Kings and
+    # 4s, kicker A)
+    black = _ranked("Black", HandCategory.TWO_PAIRS, (13, 5, 3))
+    white = _ranked("White", HandCategory.TWO_PAIRS, (13, 4, 14))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins, the reason is both primary ranks (King and
+    # Five) because the difference at index 1 falls inside the 2
+    # primary ranks, and no kicker is set even though White's kicker
+    # is an Ace
+    assert result.winner == "Black"
+    assert result.category == HandCategory.TWO_PAIRS
+    assert result.reason == (Rank.KING, Rank.FIVE)
+    assert result.kicker is None
