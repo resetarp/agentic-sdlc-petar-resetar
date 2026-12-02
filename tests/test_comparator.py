@@ -167,7 +167,7 @@ def test_game_be_002_4_s5_identical_two_pairs_hands_are_a_tie():
     assert result.winner is None
 
 
-def test_comparator_category_precedes_tie_check():
+def test_game_be_002_4_s6_category_precedes_tie_check():
     """Bug fix: category must be compared before the tie-key shortcut.
 
     When keys are equal but categories differ, the higher category must win.
