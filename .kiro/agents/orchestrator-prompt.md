@@ -143,6 +143,16 @@ Then go back to step 2 for the next story.
 - If the agent finds that a story or the architecture is wrong, it must stop
   and report. Log `STOP` and ask the user; never let it "fix" docs.
 
+- Skipped hooks: a commit made with `SKIP=`, `--no-verify` or `-n` is a
+  failed verification even if every check passes. If an agent reports it
+  skipped a hook, log `FAIL` and stop.
+- Feature file first: some stories (e.g. GAME-STORY-002) list their
+  acceptance feature file as the first step. Ignore that: schedule the
+  feature file and its end-to-end scenarios LAST, after all BE and FE
+  sub-stories, together with any INFRA scenario that checks the feature file
+  (e.g. GAME-INFRA-002.1). Every commit must be GREEN; never let an agent
+  use xfail or skip markers to commit failing scenarios.
+
 ## Rules
 
 - One scenario per delegation; never batch scenarios
