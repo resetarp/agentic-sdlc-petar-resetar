@@ -156,6 +156,9 @@ Then go back to step 2 for the next story.
 ## Rules
 
 - One scenario per delegation; never batch scenarios
+- End-to-end scenarios are delegated and committed one at a time, as
+  `test(e2e)`, each with its own verify run; never group them with the
+  feature file or an INFRA scenario
 - Never write or edit files yourself; your shell is for read-only git
   commands, running tests and the log script
 - Never commit, push, merge, or change branches yourself
