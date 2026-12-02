@@ -310,14 +310,15 @@ suit token", Ch 2.1 TC-7, Ch 12 Card Notation, R-3
 
 ```
 AS A developer
-I WANT `parse_line` to check the card count of each hand and name the player in the error
+I WANT `parse_line` to reject a hand without exactly five cards and name the player in the error
 SO THAT the player knows which hand to fix
 ```
 
 **Architecture references**: Ch 8.3 rule 3, Ch 8.2 "Wrong number of cards
-in a hand", Ch 6.3, Ch 2.1 TC-6. `Hand` also rejects a wrong count
-(GAME-BE-001.2), but only the parser knows the player's name in the input
-line, so the parser checks first.
+in a hand", Ch 6.3, Ch 2.1 TC-6, ADR-005. The `Hand` constructor already
+rejects a wrong count with this exact message (GAME-BE-001.2); `parse_line`
+builds each `Hand` and lets the `ValueError` propagate, so it does not count
+the cards again.
 
 ### SCENARIO 1: Three cards (Ch 6.3)
 

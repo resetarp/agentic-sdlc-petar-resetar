@@ -15,7 +15,7 @@ The shared vocabulary and type system used by every module:
 | `Card` | frozen `dataclass` | A `(Rank, Suit)` pair. Immutable; hashable. |
 | `Hand` | frozen `dataclass` | A player name and a `tuple[Card, ...]` of exactly 5 cards. |
 | `HandCategory` | `IntEnum` (1-10) | Ten hand categories in rank order: `HIGH_CARD = 1`, `PAIR = 2`, `TWO_PAIRS = 3`, `THREE_OF_A_KIND = 4`, `STRAIGHT = 5`, `FLUSH = 6`, `FULL_HOUSE = 7`, `FOUR_OF_A_KIND = 8`, `STRAIGHT_FLUSH = 9`, `ROYAL_FLUSH = 10`. |
-| `RankedHand` | frozen `dataclass` | A `Hand` annotated with its `HandCategory` and a tiebreaker key `tuple[int, ...]`. |
+| `RankedHand` | frozen `dataclass` | The player name, the hand's `HandCategory` and a tiebreaker key `tuple[int, ...]`. It does not keep the cards: the comparator needs only the key. |
 | `Result` | frozen `dataclass` | The winner's name, the winning `HandCategory`, `reason` (`tuple[Rank, ...]`) and `kicker` (`Rank` or `None`), or a tie flag. See "Result reason and kicker" below. |
 
 All domain types live in `card` and `hand`; `HandCategory`, `RankedHand`, and
@@ -65,7 +65,7 @@ The system has one meaningful error path: invalid input from the user.
 
 | Situation | Where detected | Behaviour |
 |-----------|---------------|-----------|
-| Wrong number of cards in a hand | `parser` | Raises `ValueError` with a message naming the player and the actual count, e.g. `Black hand must contain exactly 5 cards, got 3`. |
+| Wrong number of cards in a hand | `hand` (raised while `parser` builds the `Hand`) | The `Hand` constructor raises `ValueError` with a message naming the player and the actual count, e.g. `Black hand must contain exactly 5 cards, got 3`. `parser` lets it propagate unchanged. |
 | Unrecognised rank or suit token | `parser` | Raises `ValueError` naming the bad token. |
 | Duplicate card, within one hand or shared by both hands | `parser` | Raises `ValueError` naming the duplicate card (and, when it is in both hands, both players). |
 | Any other unexpected exception | `cli` | Caught by the top-level handler; prints `Error: <message>` to stdout and continues to the next line. |
@@ -84,12 +84,14 @@ Rules:
 
 ## 8.3 Validation
 
-Input is validated once, at the system boundary, inside `parser`. No downstream
-component re-validates:
+Input is validated once, at the system boundary: inside `parser` and the `Hand`
+constructor it calls. No component after `parser` re-validates:
 
 1. The input line matches the pattern `<Name>: C1 C2 C3 C4 C5  <Name>: C1 C2 C3 C4 C5`.
 2. Each token is a valid `(Rank, Suit)` pair from the kata's notation.
-3. Each hand contains exactly 5 cards.
+3. Each hand contains exactly 5 cards. This rule is enforced by the `Hand`
+   constructor (Ch 5.3 `hand`), which `parser` calls for each hand; `parser`
+   does not count the cards a second time.
 4. No card appears twice in the input line, whether within one hand or across both hands. Both hands are dealt from a single 52-card deck.
 
 After `parser` returns two `Hand` instances, all subsequent components can
