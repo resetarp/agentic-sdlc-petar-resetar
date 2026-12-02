@@ -1,0 +1,56 @@
+from poker_hands.card import Rank
+from poker_hands.comparator import compare
+from poker_hands.model import HandCategory, RankedHand
+
+
+def _ranked(player, category, key):
+    return RankedHand(player, category, key)
+
+
+def test_game_be_001_5_s1_higher_key_wins_reason_is_first_differing_rank():
+    """GAME-BE-001.5-S1: Higher key wins and reason is the first differing rank"""
+    # GIVEN Black is HIGH_CARD with key (13, 9, 5, 3, 2) and White is
+    # HIGH_CARD with key (14, 8, 4, 3, 2)
+    black = _ranked("Black", HandCategory.HIGH_CARD, (13, 9, 5, 3, 2))
+    white = _ranked("White", HandCategory.HIGH_CARD, (14, 8, 4, 3, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN White wins at HIGH_CARD, the reason is the Ace, and High Card
+    # has 0 primary ranks so there is no kicker
+    assert result.winner == "White"
+    assert result.category == HandCategory.HIGH_CARD
+    assert result.reason == (Rank.ACE,)
+    assert result.kicker is None
+
+
+def test_game_be_001_5_s2_deciding_rank_is_first_that_differs():
+    """GAME-BE-001.5-S2: Deciding rank is the first one that differs"""
+    # GIVEN Black is HIGH_CARD with key (13, 9, 5, 3, 2) and White is
+    # HIGH_CARD with key (13, 8, 4, 3, 2)
+    black = _ranked("Black", HandCategory.HIGH_CARD, (13, 9, 5, 3, 2))
+    white = _ranked("White", HandCategory.HIGH_CARD, (13, 8, 4, 3, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins, the reason is the Nine (the first differing
+    # rank), and High Card has 0 primary ranks so there is no kicker
+    assert result.winner == "Black"
+    assert result.reason == (Rank.NINE,)
+    assert result.kicker is None
+
+
+def test_game_be_001_5_s3_equal_keys_produce_a_tie():
+    """GAME-BE-001.5-S3: Equal keys produce a tie"""
+    # GIVEN Black and White are both HIGH_CARD with key (13, 9, 5, 3, 2)
+    black = _ranked("Black", HandCategory.HIGH_CARD, (13, 9, 5, 3, 2))
+    white = _ranked("White", HandCategory.HIGH_CARD, (13, 9, 5, 3, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN the result is a tie with no winner
+    assert result.is_tie is True
+    assert result.winner is None

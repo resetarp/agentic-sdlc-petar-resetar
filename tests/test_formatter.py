@@ -1,0 +1,58 @@
+from poker_hands.card import Rank
+from poker_hands.formatter import format_result
+from poker_hands.model import HandCategory, Result
+
+
+def _high_card_result(winner, reason, kicker=None):
+    return Result(winner, HandCategory.HIGH_CARD, reason, kicker)
+
+
+def test_game_fe_001_1_s1_face_card_is_spelled_out():
+    """GAME-FE-001.1-S1: Face card is spelled out"""
+    # GIVEN a Result with winner "White", category HIGH_CARD and reason
+    # (Rank.ACE,)
+    result = _high_card_result("White", (Rank.ACE,))
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "White wins. - with high card: Ace"
+    assert output == "White wins. - with high card: Ace"
+
+
+def test_game_fe_001_1_s2_number_card_is_shown_as_a_digit():
+    """GAME-FE-001.1-S2: Number card is shown as a digit"""
+    # GIVEN a Result with winner "Black", category HIGH_CARD and reason
+    # (Rank.NINE,)
+    result = _high_card_result("Black", (Rank.NINE,))
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with high card: 9"
+    assert output == "Black wins. - with high card: 9"
+
+
+def test_game_fe_001_1_s3_tie():
+    """GAME-FE-001.1-S3: Tie"""
+    # GIVEN a tie Result
+    result = Result(None, HandCategory.HIGH_CARD, (), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Tie."
+    assert output == "Tie."
+
+
+def test_game_fe_001_1_s4_ten_is_shown_as_10():
+    """GAME-FE-001.1-S4: Ten is shown as 10"""
+    # GIVEN a Result with winner "Black", category HIGH_CARD and reason
+    # (Rank.TEN,)
+    result = _high_card_result("Black", (Rank.TEN,))
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with high card: 10"
+    assert output == "Black wins. - with high card: 10"
