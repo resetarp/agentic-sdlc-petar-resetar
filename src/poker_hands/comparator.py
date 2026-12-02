@@ -2,9 +2,9 @@
 
 The reason is the winner's primary ranks (from the ranker's
 PRIMARY_RANKS table); when the first difference falls after them, the
-deciding rank there is carried as the kicker. The
-category-difference path is added by the remaining
-GAME-BE-002.4 scenarios.
+deciding rank there is carried as the kicker. When the categories
+differ, the higher category wins and the reason is the winner's
+primary ranks (or highest card for a 0-primary category).
 """
 
 import dataclasses
@@ -25,10 +25,27 @@ class Result:
         return self.winner is None
 
 
+def _primary_reason(winner: RankedHand, diff: int, primary: int) -> tuple[Rank, ...]:
+    """Build the reason: primary ranks, or the rank at diff for
+    categories with 0 primary ranks (every card is a kicker)."""
+    if primary:
+        return tuple(Rank(value) for value in winner.tiebreaker_key[:primary])
+    return (Rank(winner.tiebreaker_key[diff]),)
+
+
 def compare(black: RankedHand, white: RankedHand) -> Result:
     """Return the Result naming the winner and the deciding rank(s)."""
     if black.tiebreaker_key == white.tiebreaker_key:
         return Result(None, black.category, (), None)
+
+    if black.category != white.category:
+        # Categories differ: the higher category wins on category
+        # alone; the reason is the winner's primary ranks (or the
+        # winner's highest card for a 0-primary category).
+        winner = black if black.category > white.category else white
+        primary = PRIMARY_RANKS[winner.category]
+        reason = _primary_reason(winner, 0, primary)
+        return Result(winner.player, winner.category, reason, None)
 
     winner = black if black.tiebreaker_key > white.tiebreaker_key else white
     diff = next(
@@ -39,19 +56,12 @@ def compare(black: RankedHand, white: RankedHand) -> Result:
         if x != y
     )
     primary = PRIMARY_RANKS[winner.category]
+    reason = _primary_reason(winner, diff, primary)
     kicker = None
-    if primary:
-        # Categories with primary ranks: the reason is always the
-        # winner's primary ranks; when the first difference falls
-        # after them, the deciding rank there is the kicker.
-        reason = tuple(Rank(value) for value in winner.tiebreaker_key[:primary])
-        if diff >= primary:
-            kicker = Rank(winner.tiebreaker_key[diff])
-    else:
-        # Categories with 0 primary ranks (High Card): every card is
-        # a kicker, so the deciding rank at the first difference is
-        # the reason itself.
-        reason = (Rank(winner.tiebreaker_key[diff]),)
+    if primary and diff >= primary:
+        # The first difference falls after the primary ranks: the
+        # deciding rank there is the kicker.
+        kicker = Rank(winner.tiebreaker_key[diff])
     return Result(
         winner.player,
         winner.category,
