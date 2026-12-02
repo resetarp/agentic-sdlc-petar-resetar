@@ -1,10 +1,10 @@
 """Compare two ranked hands and explain the verdict (Ch 5.3, ADR-002).
 
 The reason is the winner's primary ranks (from the ranker's
-PRIMARY_RANKS table) when the first difference falls inside them,
-otherwise the deciding rank at the first difference. The
-category-difference path and the kicker field are added by the
-remaining GAME-BE-002.4 scenarios.
+PRIMARY_RANKS table); when the first difference falls after them, the
+deciding rank there is carried as the kicker. The
+category-difference path is added by the remaining
+GAME-BE-002.4 scenarios.
 """
 
 import dataclasses
@@ -39,18 +39,22 @@ def compare(black: RankedHand, white: RankedHand) -> Result:
         if x != y
     )
     primary = PRIMARY_RANKS[winner.category]
-    if diff < primary:
-        # The first difference falls inside the primary ranks: the
-        # reason is all of the winner's primary ranks, no kicker.
+    kicker = None
+    if primary:
+        # Categories with primary ranks: the reason is always the
+        # winner's primary ranks; when the first difference falls
+        # after them, the deciding rank there is the kicker.
         reason = tuple(Rank(value) for value in winner.tiebreaker_key[:primary])
+        if diff >= primary:
+            kicker = Rank(winner.tiebreaker_key[diff])
     else:
-        # Categories with 0 primary ranks (High Card): every card is a
-        # kicker, so the deciding rank at the first difference is the
-        # reason itself.
+        # Categories with 0 primary ranks (High Card): every card is
+        # a kicker, so the deciding rank at the first difference is
+        # the reason itself.
         reason = (Rank(winner.tiebreaker_key[diff]),)
     return Result(
         winner.player,
         winner.category,
         reason,
-        None,
+        kicker,
     )

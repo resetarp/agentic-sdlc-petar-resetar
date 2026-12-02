@@ -44,6 +44,25 @@ def test_game_be_002_4_s1_pair_win_decided_by_the_pair_rank_itself():
     assert result.kicker is None
 
 
+def test_game_be_002_4_s2_pair_win_decided_by_a_kicker():
+    """GAME-BE-002.4-S2: Pair win decided by a kicker"""
+    # GIVEN Black is PAIR with key (5, 13, 8, 3) (pair of 5s, kickers
+    # K, 8, 3) and White is PAIR with key (5, 12, 8, 3) (pair of 5s,
+    # kickers Q, 8, 3)
+    black = _ranked("Black", HandCategory.PAIR, (5, 13, 8, 3))
+    white = _ranked("White", HandCategory.PAIR, (5, 12, 8, 3))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins, the reason is the winner's primary rank (the
+    # pair of 5s) and the kicker is the winner's rank at the first
+    # difference (the King)
+    assert result.winner == "Black"
+    assert result.reason == (Rank.FIVE,)
+    assert result.kicker == Rank.KING
+
+
 def test_game_be_001_5_s2_deciding_rank_is_first_that_differs():
     """GAME-BE-001.5-S2: Deciding rank is the first one that differs"""
     # GIVEN Black is HIGH_CARD with key (13, 9, 5, 3, 2) and White is
