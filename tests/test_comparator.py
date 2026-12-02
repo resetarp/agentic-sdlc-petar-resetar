@@ -82,6 +82,26 @@ def test_game_be_002_4_s3_two_pairs_win_decided_by_the_high_pair():
     assert result.kicker is None
 
 
+def test_game_be_002_4_s4_two_pairs_win_decided_by_a_kicker():
+    """GAME-BE-002.4-S4: Two Pairs win decided by a kicker"""
+    # GIVEN Black is TWO_PAIRS with key (11, 8, 3) (Jacks and 8s,
+    # kicker 3) and White is TWO_PAIRS with key (11, 8, 2) (Jacks and
+    # 8s, kicker 2)
+    black = _ranked("Black", HandCategory.TWO_PAIRS, (11, 8, 3))
+    white = _ranked("White", HandCategory.TWO_PAIRS, (11, 8, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins, the reason is both primary ranks (Jack and
+    # Eight) and the kicker is the winner's rank at the first
+    # difference (the Three)
+    assert result.winner == "Black"
+    assert result.category == HandCategory.TWO_PAIRS
+    assert result.reason == (Rank.JACK, Rank.EIGHT)
+    assert result.kicker == Rank.THREE
+
+
 def test_game_be_001_5_s2_deciding_rank_is_first_that_differs():
     """GAME-BE-001.5-S2: Deciding rank is the first one that differs"""
     # GIVEN Black is HIGH_CARD with key (13, 9, 5, 3, 2) and White is
