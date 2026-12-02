@@ -134,6 +134,30 @@ def test_game_be_002_1_s2_kickers_are_ordered_highest_to_lowest():
     assert ranked.tiebreaker_key == (7, 11, 9, 2)
 
 
+def test_game_be_002_2_s2_high_pair_comes_first_regardless_of_card_order():
+    """GAME-BE-002.2-S2: High pair comes first in the key regardless of card order"""
+    # GIVEN a Hand built directly with 3C 3D JH JS KC
+    # (3s and Jacks, kicker K, low pair dealt first)
+    hand = _hand(
+        [
+            Card(Rank.THREE, Suit.CLUBS),
+            Card(Rank.THREE, Suit.DIAMONDS),
+            Card(Rank.JACK, Suit.HEARTS),
+            Card(Rank.JACK, Suit.SPADES),
+            Card(Rank.KING, Suit.CLUBS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is TWO_PAIRS and the tiebreaker key is
+    # (11, 3, 13): high pair (Jacks) first, low pair (3s) second,
+    # kicker (King) last, no matter the order the cards were dealt in
+    assert ranked.category == HandCategory.TWO_PAIRS
+    assert ranked.tiebreaker_key == (11, 3, 13)
+
+
 def test_game_be_002_2_s1_two_pairs_classified_with_correct_key():
     """GAME-BE-002.2-S1: Two Pairs classified with correct key"""
     # GIVEN a Hand built directly with JS JH 8S 8H 3C
