@@ -1,6 +1,7 @@
 from poker_hands.card import Rank
+from poker_hands.comparator import Result
 from poker_hands.formatter import format_result
-from poker_hands.model import HandCategory, Result
+from poker_hands.ranker import HandCategory
 
 
 def _high_card_result(winner, reason, kicker=None):

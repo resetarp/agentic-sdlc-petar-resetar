@@ -5,8 +5,22 @@ The category-difference path and the primary-rank/kicker machinery
 are added by GAME-STORY-002 (GAME-BE-002.4), together with their tests.
 """
 
+import dataclasses
+
 from poker_hands.card import Rank
-from poker_hands.model import RankedHand, Result
+from poker_hands.ranker import HandCategory, RankedHand
+
+
+@dataclasses.dataclass(frozen=True)
+class Result:
+    winner: str | None
+    category: HandCategory
+    reason: tuple[Rank, ...]
+    kicker: Rank | None
+
+    @property
+    def is_tie(self) -> bool:
+        return self.winner is None
 
 
 def compare(black: RankedHand, white: RankedHand) -> Result:

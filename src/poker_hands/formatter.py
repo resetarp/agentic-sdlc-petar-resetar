@@ -6,7 +6,8 @@ as 10).
 """
 
 from poker_hands.card import Rank
-from poker_hands.model import HandCategory, Result
+from poker_hands.comparator import Result
+from poker_hands.ranker import HandCategory
 
 _RANK_NAMES = {
     Rank.JACK: "Jack",

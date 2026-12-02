@@ -1,6 +1,6 @@
 from poker_hands.card import Rank
 from poker_hands.comparator import compare
-from poker_hands.model import HandCategory, RankedHand
+from poker_hands.ranker import HandCategory, RankedHand
 
 
 def _ranked(player, category, key):

@@ -1,7 +1,6 @@
 from poker_hands.card import Card, Rank, Suit
 from poker_hands.hand import Hand
-from poker_hands.model import HandCategory
-from poker_hands.ranker import rank_hand
+from poker_hands.ranker import HandCategory, rank_hand
 
 
 def _hand(cards):
