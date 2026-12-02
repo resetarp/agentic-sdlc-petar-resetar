@@ -87,3 +87,25 @@ def test_game_be_002_1_s1_pair_classified_with_correct_key():
     # THEN the category is PAIR and the tiebreaker key is (5, 13, 8, 3)
     assert ranked.category == HandCategory.PAIR
     assert ranked.tiebreaker_key == (5, 13, 8, 3)
+
+
+def test_game_be_002_1_s2_kickers_are_ordered_highest_to_lowest():
+    """GAME-BE-002.1-S2: Kickers are ordered highest to lowest"""
+    # GIVEN a Hand built directly with 7H 7D 2S JC 9H
+    # (pair of 7s, kickers J=11, 9, 2)
+    hand = _hand(
+        [
+            Card(Rank.SEVEN, Suit.HEARTS),
+            Card(Rank.SEVEN, Suit.DIAMONDS),
+            Card(Rank.TWO, Suit.SPADES),
+            Card(Rank.JACK, Suit.CLUBS),
+            Card(Rank.NINE, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is PAIR and the tiebreaker key is (7, 11, 9, 2)
+    assert ranked.category == HandCategory.PAIR
+    assert ranked.tiebreaker_key == (7, 11, 9, 2)
