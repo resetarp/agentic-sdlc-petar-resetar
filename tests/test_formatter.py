@@ -57,3 +57,16 @@ def test_game_fe_001_1_s4_ten_is_shown_as_10():
 
     # THEN it returns "Black wins. - with high card: 10"
     assert output == "Black wins. - with high card: 10"
+
+
+def test_game_fe_002_1_s1_pair_win_decided_by_the_pair():
+    """GAME-FE-002.1-S1: Pair win, decided by the pair"""
+    # GIVEN a Result with winner "Black", category PAIR, reason
+    # (Rank.KING,), kicker None
+    result = Result("Black", HandCategory.PAIR, (Rank.KING,), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with pair: King"
+    assert output == "Black wins. - with pair: King"

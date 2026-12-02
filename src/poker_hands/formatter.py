@@ -18,6 +18,7 @@ _RANK_NAMES = {
 
 _CATEGORY_NAMES = {
     HandCategory.HIGH_CARD: "high card",
+    HandCategory.PAIR: "pair",
 }
 
 
