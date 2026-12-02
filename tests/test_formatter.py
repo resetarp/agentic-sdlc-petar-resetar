@@ -83,3 +83,16 @@ def test_game_fe_002_1_s2_pair_win_decided_by_a_kicker():
 
     # THEN it returns "Black wins. - with pair: 5, high card: King"
     assert output == "Black wins. - with pair: 5, high card: King"
+
+
+def test_game_fe_002_1_s3_two_pairs_win_decided_by_the_pairs():
+    """GAME-FE-002.1-S3: Two Pairs win, decided by the pairs"""
+    # GIVEN a Result with winner "Black", category TWO_PAIRS,
+    # reason (Rank.JACK, Rank.THREE), kicker None
+    result = Result("Black", HandCategory.TWO_PAIRS, (Rank.JACK, Rank.THREE), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with two pairs: Jack and 3"
+    assert output == "Black wins. - with two pairs: Jack and 3"

@@ -19,6 +19,11 @@ _RANK_NAMES = {
 _CATEGORY_NAMES = {
     HandCategory.HIGH_CARD: "high card",
     HandCategory.PAIR: "pair",
+    HandCategory.TWO_PAIRS: "two pairs",
+}
+
+_CATEGORY_REASON_JOINERS = {
+    HandCategory.TWO_PAIRS: " and ",
 }
 
 
@@ -32,7 +37,12 @@ def format_result(result: Result) -> str:
         return "Tie."
 
     category = _CATEGORY_NAMES[result.category]
-    verdict = f"{result.winner} wins. - with {category}: {_rank_name(result.reason[0])}"
+    joiner = _CATEGORY_REASON_JOINERS.get(result.category)
+    if joiner is not None:
+        reason_text = joiner.join(_rank_name(r) for r in result.reason)
+    else:
+        reason_text = _rank_name(result.reason[0])
+    verdict = f"{result.winner} wins. - with {category}: {reason_text}"
     if result.kicker is not None:
         verdict += f", high card: {_rank_name(result.kicker)}"
     return verdict
