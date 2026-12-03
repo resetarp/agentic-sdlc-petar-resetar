@@ -67,3 +67,15 @@ def starts_with(result, prefix):
 def contains(result, text):
     # THEN that line names the expected token, card or player
     assert text in result.stdout
+
+
+@when(parsers.parse('the lines "{lines}" are sent on stdin'), target_fixture="result")
+def send_lines(program, lines):
+    # WHEN several input lines, separated by "|", are piped to the program
+    return send_line(program, "\n".join(lines.split("|")))
+
+
+@then(parsers.parse('stdout holds the lines "{lines}"'))
+def stdout_lines(result, lines):
+    # THEN stdout holds exactly these lines, separated by "|", in order
+    assert result.stdout.splitlines() == lines.split("|")
