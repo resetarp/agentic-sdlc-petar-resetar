@@ -308,6 +308,26 @@ def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
     assert result.kicker is None
 
 
+def test_game_be_004_4_s4_flush_decided_by_second_card_reason_is_that_card():
+    """GAME-BE-004.4-S4: Flush decided by second card, reason is that card"""
+    # GIVEN Black is FLUSH with key (14, 9, 6, 4, 2) and White is
+    # FLUSH with key (14, 8, 6, 4, 2) (valid input:
+    # Black: AH 9H 6H 4H 2H  White: AD 8D 6D 4D 2D)
+    black = _ranked("Black", HandCategory.FLUSH, (14, 9, 6, 4, 2))
+    white = _ranked("White", HandCategory.FLUSH, (14, 8, 6, 4, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins at FLUSH; FLUSH has 0 primary ranks, so the
+    # reason is the winner's rank at the first difference (the Nine
+    # at index 1) and the kicker stays None
+    assert result.winner == "Black"
+    assert result.category == HandCategory.FLUSH
+    assert result.reason == (Rank.NINE,)
+    assert result.kicker is None
+
+
 def test_game_be_004_4_s3_flush_beats_straight_reason_is_the_flushs_highest_card():
     """GAME-BE-004.4-S3: Flush beats Straight, reason is the flush's highest card"""
     # GIVEN Black is FLUSH with key (14, 12, 11, 8, 2) (valid input:
