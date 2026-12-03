@@ -415,3 +415,22 @@ def test_game_be_005_3_s3_two_royal_flushes_are_a_tie():
     # THEN the result is a tie with no winner
     assert result.is_tie is True
     assert result.winner is None
+
+
+def test_game_be_005_3_s4_suited_wheel_beats_four_of_a_kind_reason_is_5():
+    """GAME-BE-005.3-S4: Suited wheel beats Four of a Kind, reason is 5"""
+    # GIVEN Black is STRAIGHT_FLUSH with key (5, 4, 3, 2, 1) (the
+    # suited wheel, valid input: Black: AH 2H 3H 4H 5H) and White is
+    # FOUR_OF_A_KIND with key (9,) (valid input: White: 9S 9D 9C 9H KD)
+    black = _ranked("Black", HandCategory.STRAIGHT_FLUSH, (5, 4, 3, 2, 1))
+    white = _ranked("White", HandCategory.FOUR_OF_A_KIND, (9,))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins at STRAIGHT_FLUSH, the reason is the wheel's high
+    # card (the Five, ADR-006) and there is no kicker
+    assert result.winner == "Black"
+    assert result.category == HandCategory.STRAIGHT_FLUSH
+    assert result.reason == (Rank.FIVE,)
+    assert result.kicker is None
