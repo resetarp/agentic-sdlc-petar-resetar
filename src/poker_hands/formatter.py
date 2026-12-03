@@ -26,6 +26,7 @@ _CATEGORY_NAMES = {
     HandCategory.STRAIGHT: "straight",
     HandCategory.FLUSH: "flush",
     HandCategory.STRAIGHT_FLUSH: "straight flush",
+    HandCategory.ROYAL_FLUSH: "royal flush",
 }
 
 _CATEGORY_REASON_JOINERS = {
@@ -44,6 +45,10 @@ def format_result(result: Result) -> str:
         return "Tie."
 
     category = _CATEGORY_NAMES[result.category]
+    if not result.reason:
+        # Royal Flush: no reason, so no colon after the category
+        # (ADR-004).
+        return f"{result.winner} wins. - with {category}"
     joiner = _CATEGORY_REASON_JOINERS.get(result.category)
     if joiner is not None:
         reason_text = joiner.join(_rank_name(r) for r in result.reason)

@@ -258,3 +258,17 @@ def test_game_fe_005_1_s2_straight_flush_with_a_face_card_high():
 
     # THEN it returns "Black wins. - with straight flush: King"
     assert output == "Black wins. - with straight flush: King"
+
+
+def test_game_fe_005_1_s3_royal_flush_produces_no_reason():
+    """GAME-FE-005.1-S3: Royal Flush produces no reason after the category"""
+    # GIVEN a Result with winner "Black", category ROYAL_FLUSH,
+    # reason (), kicker None
+    result = Result("Black", HandCategory.ROYAL_FLUSH, (), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with royal flush", with no colon
+    # and no reason (ADR-004)
+    assert output == "Black wins. - with royal flush"
