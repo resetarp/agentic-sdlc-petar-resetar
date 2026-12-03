@@ -33,3 +33,8 @@ def test_game_story_005_s4_two_royal_flushes_are_a_tie_qs_3():
 @scenario(FEATURE, "GAME-STORY-005-S5 Two equal Straight Flushes are a tie (QS-3)")
 def test_game_story_005_s5_two_equal_straight_flushes_are_a_tie_qs_3():
     """GAME-STORY-005-S5: Two equal Straight Flushes are a tie (QS-3)"""
+
+
+@scenario(FEATURE, "GAME-STORY-005-S6 Suited wheel beats Four of a Kind")
+def test_game_story_005_s6_suited_wheel_beats_four_of_a_kind():
+    """GAME-STORY-005-S6: Suited wheel beats Four of a Kind"""
