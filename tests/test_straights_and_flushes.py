@@ -35,3 +35,8 @@ def test_game_story_004_s4_wheel_loses_to_the_lowest_regular_straight_adr_006():
 @scenario(FEATURE, "GAME-STORY-004-S5 Higher straight wins")
 def test_game_story_004_s5_higher_straight_wins():
     """GAME-STORY-004-S5: Higher straight wins"""
+
+
+@scenario(FEATURE, "GAME-STORY-004-S6 Flush decided by second card")
+def test_game_story_004_s6_flush_decided_by_second_card():
+    """GAME-STORY-004-S6: Flush decided by second card"""

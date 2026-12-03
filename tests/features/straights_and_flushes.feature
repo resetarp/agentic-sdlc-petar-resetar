@@ -24,3 +24,8 @@ Feature: GAME-STORY-004 Straights and flushes
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: 9S TH JC QD KH  White: 4D 5H 6S 7C 8D" is sent on stdin
     Then stdout contains exactly "Black wins. - with straight: King"
+
+  Scenario: GAME-STORY-004-S6 Flush decided by second card
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: AH 9H 6H 4H 2H  White: AD 8D 6D 4D 2D" is sent on stdin
+    Then stdout contains exactly "Black wins. - with flush: 9"
