@@ -24,6 +24,7 @@ _CATEGORY_NAMES = {
     HandCategory.FULL_HOUSE: "full house",
     HandCategory.FOUR_OF_A_KIND: "four of a kind",
     HandCategory.STRAIGHT: "straight",
+    HandCategory.FLUSH: "flush",
 }
 
 _CATEGORY_REASON_JOINERS = {

@@ -194,6 +194,19 @@ def test_game_fe_004_1_s2_straight_with_a_number_high_card_wheel():
     assert output == "Black wins. - with straight: 5"
 
 
+def test_game_fe_004_1_s3_flush_with_an_ace_high():
+    """GAME-FE-004.1-S3: Flush with an Ace high"""
+    # GIVEN a Result with winner "Black", category FLUSH,
+    # reason (Rank.ACE,), kicker None
+    result = Result("Black", HandCategory.FLUSH, (Rank.ACE,), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with flush: Ace"
+    assert output == "Black wins. - with flush: Ace"
+
+
 def test_game_fe_003_1_s2_full_house_face_card_spelled_out():
     """GAME-FE-003.1-S2: Full House reason with a face rank spelled out"""
     # GIVEN a Result with winner "Black", category FULL_HOUSE,
