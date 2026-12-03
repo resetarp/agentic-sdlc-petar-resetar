@@ -1,3 +1,5 @@
+import pytest
+
 from poker_hands.card import Card, Rank, Suit
 from poker_hands.parser import parse_line
 
@@ -28,3 +30,14 @@ def test_game_be_001_3_s2_ten_is_written_as_t():
 
     # THEN Black's hand contains Card(Rank.TEN, Suit.SPADES)
     assert Card(Rank.TEN, Suit.SPADES) in black.cards
+
+
+def test_input_be_001_1_s1_second_hand_missing():
+    """INPUT-BE-001.1-S1: Second hand missing"""
+    # GIVEN the line "Black: 2H 3D 5S 9C KD"
+    line = "Black: 2H 3D 5S 9C KD"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised
+    with pytest.raises(ValueError):
+        parse_line(line)
