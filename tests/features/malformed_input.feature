@@ -45,3 +45,10 @@ Feature: INPUT-STORY-001 Reject malformed input with a clear message
     And it contains "Black"
     And it contains "White"
     And no verdict is printed
+
+  Scenario: INPUT-STORY-001-S7 Line with only one hand
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 2H 3D 5S 9C KD" is sent on stdin
+    Then stdout contains exactly one line
+    And it starts with "Error: invalid input - "
+    And no verdict is printed
