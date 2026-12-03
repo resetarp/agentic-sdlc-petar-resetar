@@ -63,3 +63,14 @@ def test_input_be_001_2_s1_ten_written_as_10():
     # THEN a ValueError is raised and its message contains "10D"
     with pytest.raises(ValueError, match="10D"):
         parse_line(line)
+
+
+def test_input_be_001_2_s2_unknown_suit_letter():
+    """INPUT-BE-001.2-S2: Unknown suit letter"""
+    # GIVEN the line "Black: 2H 3D 5S 9C KX  White: 2C 3H 4S 8C AH"
+    line = "Black: 2H 3D 5S 9C KX  White: 2C 3H 4S 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised and its message contains "KX"
+    with pytest.raises(ValueError, match="KX"):
+        parse_line(line)
