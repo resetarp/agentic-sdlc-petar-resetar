@@ -23,3 +23,8 @@ def test_game_story_005_s2_royal_flush_beats_straight_flush_qs_2():
 @scenario(FEATURE, "GAME-STORY-005-S3 Higher Straight Flush wins")
 def test_game_story_005_s3_higher_straight_flush_wins():
     """GAME-STORY-005-S3: Higher Straight Flush wins"""
+
+
+@scenario(FEATURE, "GAME-STORY-005-S4 Two Royal Flushes are a tie (QS-3)")
+def test_game_story_005_s4_two_royal_flushes_are_a_tie_qs_3():
+    """GAME-STORY-005-S4: Two Royal Flushes are a tie (QS-3)"""
