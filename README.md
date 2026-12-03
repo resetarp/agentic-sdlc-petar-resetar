@@ -29,9 +29,54 @@ Black wins. - with full house: 4 over 2
   for example `Error: invalid input - duplicate card KD in both Black and White hands.`,
   and processing continues with the next line. Blank lines are skipped.
 
+## Prerequisites
+
+To build, run and test the kata you only need **Git** and **Docker**.
+Everything else (Python, pytest, pytest-bdd) lives inside the Docker image.
+
+**Docker**
+
+- Linux: install Docker Engine for your distribution, following
+  <https://docs.docker.com/engine/install/>. To run `docker` without `sudo`,
+  add yourself to the `docker` group and log out and back in
+  (<https://docs.docker.com/engine/install/linux-postinstall/>):
+
+  ```bash
+  sudo usermod -aG docker "$USER"
+  ```
+
+- macOS and Windows: install Docker Desktop from
+  <https://docs.docker.com/desktop/> and start it. On Windows, Docker Desktop
+  uses WSL 2; run the commands below in a WSL or Git Bash shell.
+
+Check that Docker works:
+
+```bash
+docker --version
+docker run --rm hello-world
+```
+
+**Git**
+
+Install Git from <https://git-scm.com/downloads> (on Linux, use your package
+manager, e.g. `sudo apt install git`), then clone the repository:
+
+```bash
+git clone https://github.com/resetarp/agentic-sdlc-petar-resetar.git
+cd agentic-sdlc-petar-resetar
+```
+
+**Optional**
+
+| Tool | Needed for |
+|------|------------|
+| Python 3.12 or newer and `pip` (<https://www.python.org/downloads/>) | Running the kata or the tests without Docker, and building the documentation site locally |
+| `pre-commit` (`pip install pre-commit`, then `pre-commit install --hook-type pre-commit --hook-type commit-msg`) | Contributing: runs formatting, linting, security checks, the commit-message check and the Docker test run on every commit |
+| Java and PlantUML (`plantuml.jar` in `~/.local/share/plantuml/`, from <https://plantuml.com/download>) | Contributing changes to the diagrams: the pre-commit hook regenerates the SVGs from staged `.puml` files |
+
 ## Build and run
 
-Requires Docker. Build the image once:
+Build the image once:
 
 ```bash
 docker build -t kata-tests .
