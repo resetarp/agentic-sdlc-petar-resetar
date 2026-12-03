@@ -238,6 +238,27 @@ def test_game_be_002_2_s1_two_pairs_classified_with_correct_key():
     assert ranked.tiebreaker_key == (11, 8, 3)
 
 
+def test_game_be_003_3_s1_four_of_a_kind_classified_with_correct_key():
+    """GAME-BE-003.3-S1: Four of a Kind classified with correct key"""
+    # GIVEN a Hand built directly with 9S 9H 9C 9D KH (four 9s)
+    hand = _hand(
+        [
+            Card(Rank.NINE, Suit.SPADES),
+            Card(Rank.NINE, Suit.HEARTS),
+            Card(Rank.NINE, Suit.CLUBS),
+            Card(Rank.NINE, Suit.DIAMONDS),
+            Card(Rank.KING, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is FOUR_OF_A_KIND and the tiebreaker key is (9,)
+    assert ranked.category == HandCategory.FOUR_OF_A_KIND
+    assert ranked.tiebreaker_key == (9,)
+
+
 def test_game_be_003_2_s2_three_rank_comes_first_regardless_of_card_order():
     """GAME-BE-003.2-S2: Three-rank comes first regardless of card order"""
     # GIVEN a Hand built directly with KS KC 2H KD 2S

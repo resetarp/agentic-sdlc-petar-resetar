@@ -43,12 +43,22 @@ def rank_hand(hand: Hand) -> RankedHand:
     descending order.
     """
     ranks = sorted((int(card.rank) for card in hand.cards), reverse=True)
+    quad_ranks = sorted(
+        {rank for rank in ranks if ranks.count(rank) == 4}, reverse=True
+    )
     triple_ranks = sorted(
         {rank for rank in ranks if ranks.count(rank) == 3}, reverse=True
     )
     pair_ranks = sorted(
         {rank for rank in ranks if ranks.count(rank) == 2}, reverse=True
     )
+    if quad_ranks:
+        quad = quad_ranks[0]
+        return RankedHand(
+            hand.player,
+            HandCategory.FOUR_OF_A_KIND,
+            (quad,),
+        )
     if triple_ranks and pair_ranks:
         three = triple_ranks[0]
         pair = pair_ranks[0]
