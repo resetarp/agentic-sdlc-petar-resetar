@@ -43,9 +43,19 @@ def rank_hand(hand: Hand) -> RankedHand:
     descending order.
     """
     ranks = sorted((int(card.rank) for card in hand.cards), reverse=True)
+    triple_ranks = sorted(
+        {rank for rank in ranks if ranks.count(rank) == 3}, reverse=True
+    )
     pair_ranks = sorted(
         {rank for rank in ranks if ranks.count(rank) == 2}, reverse=True
     )
+    if triple_ranks:
+        three = triple_ranks[0]
+        return RankedHand(
+            hand.player,
+            HandCategory.THREE_OF_A_KIND,
+            (three,),
+        )
     if len(pair_ranks) == 1:
         pair = pair_ranks[0]
         kickers = [rank for rank in ranks if rank != pair]

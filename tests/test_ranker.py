@@ -174,6 +174,27 @@ def test_game_be_002_2_s2_high_pair_comes_first_regardless_of_card_order():
     assert ranked.tiebreaker_key == (11, 3, 13)
 
 
+def test_game_be_003_1_s1_three_of_a_kind_classified_with_correct_key():
+    """GAME-BE-003.1-S1: Three of a Kind classified with correct key"""
+    # GIVEN a Hand built directly with 7H 7D 7S KH 3C (three 7s)
+    hand = _hand(
+        [
+            Card(Rank.SEVEN, Suit.HEARTS),
+            Card(Rank.SEVEN, Suit.DIAMONDS),
+            Card(Rank.SEVEN, Suit.SPADES),
+            Card(Rank.KING, Suit.HEARTS),
+            Card(Rank.THREE, Suit.CLUBS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is THREE_OF_A_KIND and the tiebreaker key is (7,)
+    assert ranked.category == HandCategory.THREE_OF_A_KIND
+    assert ranked.tiebreaker_key == (7,)
+
+
 def test_game_be_002_2_s1_two_pairs_classified_with_correct_key():
     """GAME-BE-002.2-S1: Two Pairs classified with correct key"""
     # GIVEN a Hand built directly with JS JH 8S 8H 3C
