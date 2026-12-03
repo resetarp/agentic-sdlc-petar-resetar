@@ -13,3 +13,8 @@ FEATURE = "features/straights_and_flushes.feature"
 @scenario(FEATURE, "GAME-STORY-004-S1 Straight beats Three of a Kind")
 def test_game_story_004_s1_straight_beats_three_of_a_kind():
     """GAME-STORY-004-S1: Straight beats Three of a Kind"""
+
+
+@scenario(FEATURE, "GAME-STORY-004-S2 Flush beats Straight")
+def test_game_story_004_s2_flush_beats_straight():
+    """GAME-STORY-004-S2: Flush beats Straight"""
