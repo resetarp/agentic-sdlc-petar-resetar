@@ -18,3 +18,8 @@ def test_game_story_004_s1_straight_beats_three_of_a_kind():
 @scenario(FEATURE, "GAME-STORY-004-S2 Flush beats Straight")
 def test_game_story_004_s2_flush_beats_straight():
     """GAME-STORY-004-S2: Flush beats Straight"""
+
+
+@scenario(FEATURE, "GAME-STORY-004-S3 Ace-low straight (wheel) beats a Pair")
+def test_game_story_004_s3_ace_low_straight_wheel_beats_a_pair():
+    """GAME-STORY-004-S3: Ace-low straight (wheel) beats a Pair"""
