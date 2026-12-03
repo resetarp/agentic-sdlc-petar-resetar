@@ -160,3 +160,15 @@ def test_input_be_001_5_s1_both_hands_with_the_same_player_name():
     with pytest.raises(ValueError) as error:
         parse_line(line)
     assert str(error.value) == "both hands belong to Black"
+
+
+def test_input_be_001_5_s2_empty_player_name():
+    """INPUT-BE-001.5-S2: Empty player name"""
+    # GIVEN the line ": 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH"
+    line = ": 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised naming the hand with the empty name
+    with pytest.raises(ValueError) as error:
+        parse_line(line)
+    assert str(error.value) == "player name must not be empty: ': 2H 3D 5S 9C KD'"

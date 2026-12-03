@@ -47,6 +47,8 @@ def parse_line(line: str) -> tuple[Hand, Hand]:
         if not parts or ":" not in parts[0]:
             raise ValueError(f"player name must end with a colon: {half!r}")
         player, _ = parts[0].split(":", 1)
+        if not player:
+            raise ValueError(f"player name must not be empty: {half!r}")
         if hands and hands[0].player == player:
             # Each verdict must name exactly one hand (Ch 8.3 rule 5).
             raise ValueError(f"both hands belong to {player}")
