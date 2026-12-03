@@ -357,3 +357,25 @@ def test_game_be_003_2_s2_three_rank_comes_first_regardless_of_card_order():
     # regardless of card order in the input
     assert ranked.category == HandCategory.FULL_HOUSE
     assert ranked.tiebreaker_key == (13, 2)
+
+
+def test_game_be_004_1_s4_ace_high_straight_classified_with_ace_as_high_card():
+    """GAME-BE-004.1-S4: Ace-high straight classified with Ace as the high card"""
+    # GIVEN a Hand built directly with TS JH QC KD AH (ranks [10, 11, 12, 13, 14])
+    hand = _hand(
+        [
+            Card(Rank.TEN, Suit.SPADES),
+            Card(Rank.JACK, Suit.HEARTS),
+            Card(Rank.QUEEN, Suit.CLUBS),
+            Card(Rank.KING, Suit.DIAMONDS),
+            Card(Rank.ACE, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is STRAIGHT and the tiebreaker key is
+    # (14, 13, 12, 11, 10), the Ace counting as the high card
+    assert ranked.category == HandCategory.STRAIGHT
+    assert ranked.tiebreaker_key == (14, 13, 12, 11, 10)
