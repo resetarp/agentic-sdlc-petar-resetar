@@ -289,6 +289,29 @@ def test_game_be_004_1_s1_regular_straight_classified_with_correct_key():
     assert ranked.tiebreaker_key == (8, 7, 6, 5, 4)
 
 
+def test_game_be_004_1_s2_ace_low_straight_classified_with_wheel_key():
+    """GAME-BE-004.1-S2: Ace-low straight classified with key (5, 4, 3, 2, 1)"""
+    # GIVEN a Hand built directly with AH 2D 3S 4C 5H
+    # (ranks [14, 2, 3, 4, 5], the wheel per ADR-006)
+    hand = _hand(
+        [
+            Card(Rank.ACE, Suit.HEARTS),
+            Card(Rank.TWO, Suit.DIAMONDS),
+            Card(Rank.THREE, Suit.SPADES),
+            Card(Rank.FOUR, Suit.CLUBS),
+            Card(Rank.FIVE, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is STRAIGHT and the tiebreaker key is
+    # (5, 4, 3, 2, 1): the Ace counts as 1 (ADR-006)
+    assert ranked.category == HandCategory.STRAIGHT
+    assert ranked.tiebreaker_key == (5, 4, 3, 2, 1)
+
+
 def test_game_be_003_2_s2_three_rank_comes_first_regardless_of_card_order():
     """GAME-BE-003.2-S2: Three-rank comes first regardless of card order"""
     # GIVEN a Hand built directly with KS KC 2H KD 2S
