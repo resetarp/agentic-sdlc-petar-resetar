@@ -137,3 +137,17 @@ def test_game_fe_003_1_s1_full_house_formatted_with_over():
 
     # THEN it returns "Black wins. - with full house: 4 over 2"
     assert output == "Black wins. - with full house: 4 over 2"
+
+
+def test_game_fe_003_1_s2_full_house_face_card_spelled_out():
+    """GAME-FE-003.1-S2: Full House reason with a face rank spelled out"""
+    # GIVEN a Result with winner "Black", category FULL_HOUSE,
+    # reason (Rank.KING, Rank.TWO), kicker None
+    # (produced by Black: KH KD KC 2S 2H  White: QS QH QC AH AD)
+    result = Result("Black", HandCategory.FULL_HOUSE, (Rank.KING, Rank.TWO), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with full house: King over 2"
+    assert output == "Black wins. - with full house: King over 2"
