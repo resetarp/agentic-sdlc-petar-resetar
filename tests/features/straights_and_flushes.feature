@@ -39,3 +39,8 @@ Feature: GAME-STORY-004 Straights and flushes
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: KH AD 2S 3C 4H  White: QS JD 9C 7H 5D" is sent on stdin
     Then stdout contains exactly "Black wins. - with high card: Ace"
+
+  Scenario: GAME-STORY-004-S9 Ace-high straight ranks Ace as the top card
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: TS JH QC KD AH  White: 9D TC JS QH KS" is sent on stdin
+    Then stdout contains exactly "Black wins. - with straight: Ace"

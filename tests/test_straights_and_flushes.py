@@ -50,3 +50,8 @@ def test_game_story_004_s7_two_equal_straights_are_a_tie_qs_3():
 @scenario(FEATURE, "GAME-STORY-004-S8 Wrap-around K-A-2-3-4 is not a straight")
 def test_game_story_004_s8_wrap_around_k_a_2_3_4_is_not_a_straight():
     """GAME-STORY-004-S8: Wrap-around K-A-2-3-4 is not a straight"""
+
+
+@scenario(FEATURE, "GAME-STORY-004-S9 Ace-high straight ranks Ace as the top card")
+def test_game_story_004_s9_ace_high_straight_ranks_ace_as_the_top_card():
+    """GAME-STORY-004-S9: Ace-high straight ranks Ace as the top card"""
