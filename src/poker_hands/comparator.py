@@ -30,6 +30,9 @@ def _primary_reason(winner: RankedHand, diff: int, primary: int) -> tuple[Rank, 
     categories with 0 primary ranks (every card is a kicker)."""
     if primary:
         return tuple(Rank(value) for value in winner.tiebreaker_key[:primary])
+    if not winner.tiebreaker_key:
+        # Royal Flush: an empty key, so there is no reason (ADR-004).
+        return ()
     return (Rank(winner.tiebreaker_key[diff]),)
 
 

@@ -381,3 +381,22 @@ def test_game_be_005_3_s1_straight_flush_beats_flush_reason_is_the_high_card():
     assert result.category == HandCategory.STRAIGHT_FLUSH
     assert result.reason == (Rank.NINE,)
     assert result.kicker is None
+
+
+def test_game_be_005_3_s2_royal_flush_beats_straight_flush_reason_is_empty():
+    """GAME-BE-005.3-S2: Royal Flush beats Straight Flush, reason is empty"""
+    # GIVEN Black is ROYAL_FLUSH with key () and White is
+    # STRAIGHT_FLUSH with key (13, 12, 11, 10, 9) (valid input:
+    # Black: TH JH QH KH AH  White: 9S TS JS QS KS)
+    black = _ranked("Black", HandCategory.ROYAL_FLUSH, ())
+    white = _ranked("White", HandCategory.STRAIGHT_FLUSH, (13, 12, 11, 10, 9))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins at ROYAL_FLUSH with an empty reason (ADR-004)
+    # and no kicker
+    assert result.winner == "Black"
+    assert result.category == HandCategory.ROYAL_FLUSH
+    assert result.reason == ()
+    assert result.kicker is None
