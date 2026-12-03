@@ -49,6 +49,14 @@ def rank_hand(hand: Hand) -> RankedHand:
     pair_ranks = sorted(
         {rank for rank in ranks if ranks.count(rank) == 2}, reverse=True
     )
+    if triple_ranks and pair_ranks:
+        three = triple_ranks[0]
+        pair = pair_ranks[0]
+        return RankedHand(
+            hand.player,
+            HandCategory.FULL_HOUSE,
+            (three, pair),
+        )
     if triple_ranks:
         three = triple_ranks[0]
         return RankedHand(

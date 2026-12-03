@@ -195,6 +195,27 @@ def test_game_be_003_1_s1_three_of_a_kind_classified_with_correct_key():
     assert ranked.tiebreaker_key == (7,)
 
 
+def test_game_be_003_2_s1_full_house_classified_with_correct_key():
+    """GAME-BE-003.2-S1: Full House classified with correct key"""
+    # GIVEN a Hand built directly with 2H 4S 4C 2D 4H (three 4s, pair 2s)
+    hand = _hand(
+        [
+            Card(Rank.TWO, Suit.HEARTS),
+            Card(Rank.FOUR, Suit.SPADES),
+            Card(Rank.FOUR, Suit.CLUBS),
+            Card(Rank.TWO, Suit.DIAMONDS),
+            Card(Rank.FOUR, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is FULL_HOUSE and the tiebreaker key is (4, 2)
+    assert ranked.category == HandCategory.FULL_HOUSE
+    assert ranked.tiebreaker_key == (4, 2)
+
+
 def test_game_be_002_2_s1_two_pairs_classified_with_correct_key():
     """GAME-BE-002.2-S1: Two Pairs classified with correct key"""
     # GIVEN a Hand built directly with JS JH 8S 8H 3C
