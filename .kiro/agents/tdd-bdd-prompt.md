@@ -271,6 +271,9 @@ pass on its first run. If so, say so, then prove the test can fail
 (temporarily change the expected text, see RED, revert it) and commit it as
 `test(e2e)` instead of `feat`.
 
+Every `test(...)` commit (unit or e2e) must have a body line starting with
+"Test proven to fail:" followed by the RED failure line you saw.
+
 ## Critical Rules
 
 - Write only ONE test at a time
