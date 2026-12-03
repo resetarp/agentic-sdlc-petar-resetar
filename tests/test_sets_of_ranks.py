@@ -28,3 +28,10 @@ def test_game_story_003_s3_four_of_a_kind_beats_full_house():
 @scenario(FEATURE, "GAME-STORY-003-S4 Higher three-rank decides between Full Houses")
 def test_game_story_003_s4_higher_three_rank_decides_between_full_houses():
     """GAME-STORY-003-S4: Higher three-rank decides between Full Houses"""
+
+
+@scenario(
+    FEATURE, "GAME-STORY-003-S5 Higher three-rank decides between Three of a Kind hands"
+)
+def test_game_story_003_s5_higher_three_rank_decides_between_three_of_a_kind_hands():
+    """GAME-STORY-003-S5: Higher three-rank decides between Three of a Kind hands"""
