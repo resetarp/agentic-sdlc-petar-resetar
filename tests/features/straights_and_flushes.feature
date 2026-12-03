@@ -19,3 +19,8 @@ Feature: GAME-STORY-004 Straights and flushes
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: 2C 3D 4H 5S 6H  White: AH 2D 3S 4C 5H" is sent on stdin
     Then stdout contains exactly "Black wins. - with straight: 6"
+
+  Scenario: GAME-STORY-004-S5 Higher straight wins
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 9S TH JC QD KH  White: 4D 5H 6S 7C 8D" is sent on stdin
+    Then stdout contains exactly "Black wins. - with straight: King"

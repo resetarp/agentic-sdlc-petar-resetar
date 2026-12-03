@@ -30,3 +30,8 @@ def test_game_story_004_s3_ace_low_straight_wheel_beats_a_pair():
 )
 def test_game_story_004_s4_wheel_loses_to_the_lowest_regular_straight_adr_006():
     """GAME-STORY-004-S4: Wheel loses to the lowest regular straight (ADR-006)"""
+
+
+@scenario(FEATURE, "GAME-STORY-004-S5 Higher straight wins")
+def test_game_story_004_s5_higher_straight_wins():
+    """GAME-STORY-004-S5: Higher straight wins"""
