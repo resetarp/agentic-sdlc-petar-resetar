@@ -90,10 +90,19 @@ echo "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH" | docker run --rm -i kata-te
 docker run --rm -i kata-tests python3 -m poker_hands
 ```
 
+`examples/games.txt` holds a ready-made batch: the kata's four sample
+games, a Royal Flush, the Ace-low straight, a kicker decision, a blank line
+and several malformed lines, followed by one more valid game to show that
+processing continues after errors:
+
+```bash
+docker run --rm -i kata-tests python3 -m poker_hands < examples/games.txt
+```
+
 Without Docker (Python 3.12, no third-party packages needed to run):
 
 ```bash
-PYTHONPATH=src python3 -m poker_hands
+PYTHONPATH=src python3 -m poker_hands < examples/games.txt
 ```
 
 ## Run the tests
@@ -181,6 +190,7 @@ in its commit body how it was proven to fail.
 │   ├── user-stories/      # Story inventory and the GAME and INPUT story bundles
 │   ├── conf.py, index.rst # Sphinx site configuration
 │   └── requirements.txt   # Sphinx dependencies
+├── examples/games.txt     # Sample input batch for trying the program
 ├── scripts/               # Orchestrator verification and git hook scripts
 ├── .kiro/agents/          # AI agent definitions and prompts
 ├── .github/workflows/     # CI (tests) and documentation deployment

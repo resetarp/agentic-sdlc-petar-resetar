@@ -1,0 +1,13 @@
+Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH
+Black: 2H 4S 4C 2D 4H  White: 2S 8S AS QS 3S
+Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KH
+Black: 2H 3D 5S 9C KD  White: 2D 3H 5C 9S KH
+Black: TH JH QH KH AH  White: 9S TS JS QS KS
+Black: 2C 3D 4H 5S 6H  White: AH 2D 3S 4C 5H
+Black: 5H 5D KS 7C 2D  White: 5S 5C QH 7D 2H
+
+Black: 2H 3D 5S  White: 2C 3H 4S 8C AH
+Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KD
+Black: 2H 3D 5S 9C KD  Black: 2C 3H 4S 8C AH
+garbage
+Black: 2H 4S 4C 2D 4H  White: 2S 8S AS QS 3S
