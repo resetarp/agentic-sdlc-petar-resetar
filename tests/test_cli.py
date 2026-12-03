@@ -1,6 +1,7 @@
 import io
 
 from poker_hands.cli import main
+from poker_hands.ranker import rank_hand
 
 
 def test_game_fe_001_2_s1_one_line_in_one_verdict_out():
@@ -98,3 +99,34 @@ def test_input_fe_002_1_s2_blank_line_produces_no_output():
 
     # THEN stdout holds exactly one line: the verdict
     assert stdout.getvalue() == "White wins. - with high card: Ace\n"
+
+
+def _ranker_failing_on_first_call():
+    """A ranker double that raises RuntimeError("boom") on its first call
+    (the first line's first hand) and ranks normally afterwards."""
+    calls = []
+
+    def rank(hand):
+        calls.append(hand)
+        if len(calls) == 1:
+            raise RuntimeError("boom")
+        return rank_hand(hand)
+
+    return rank
+
+
+def test_input_fe_002_2_s1_unexpected_exception_becomes_an_error_line():
+    """INPUT-FE-002.2-S1: Unexpected exception becomes an error line"""
+    # GIVEN main() is given a ranker that raises RuntimeError("boom") for
+    # the first line only, and stdin holds two game lines
+    stdin = io.StringIO(
+        "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH\n"
+        "Black: 2H 3D 5S 9C KD  White: 2D 3H 5C 9S KH\n"
+    )
+    stdout = io.StringIO()
+
+    # WHEN main() runs
+    main(stdin, stdout, rank=_ranker_failing_on_first_call())
+
+    # THEN stdout holds "Error: boom", then "Tie."
+    assert stdout.getvalue() == "Error: boom\nTie.\n"

@@ -12,7 +12,7 @@ from poker_hands.parser import parse_line
 from poker_hands.ranker import rank_hand
 
 
-def main(stdin=sys.stdin, stdout=sys.stdout) -> None:
+def main(stdin=sys.stdin, stdout=sys.stdout, rank=rank_hand) -> None:
     """Read game lines from stdin and write one verdict per line."""
     for line in stdin:
         if not line.strip():
@@ -24,5 +24,11 @@ def main(stdin=sys.stdin, stdout=sys.stdout) -> None:
             # A rejected line becomes one error line (Ch 8.2).
             print(f"Error: invalid input - {error}.", file=stdout)
             continue
-        result = compare(rank_hand(black), rank_hand(white))
+        try:
+            result = compare(rank(black), rank(white))
+        except Exception as error:  # noqa: BLE001
+            # Any other failure is reported for its line only, never as a
+            # stack trace (Ch 8.2 "Any other unexpected exception").
+            print(f"Error: {error}", file=stdout)
+            continue
         print(format_result(result), file=stdout)
