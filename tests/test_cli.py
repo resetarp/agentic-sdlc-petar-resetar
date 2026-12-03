@@ -130,3 +130,21 @@ def test_input_fe_002_2_s1_unexpected_exception_becomes_an_error_line():
 
     # THEN stdout holds "Error: boom", then "Tie."
     assert stdout.getvalue() == "Error: boom\nTie.\n"
+
+
+def test_input_fe_002_2_s2_no_stack_trace_for_an_unexpected_exception(capsys):
+    """INPUT-FE-002.2-S2: No stack trace for an unexpected exception"""
+    # GIVEN the setup from INPUT-FE-002.2-S1
+    stdin = io.StringIO(
+        "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH\n"
+        "Black: 2H 3D 5S 9C KD  White: 2D 3H 5C 9S KH\n"
+    )
+    stdout = io.StringIO()
+
+    # WHEN main() runs
+    main(stdin, stdout, rank=_ranker_failing_on_first_call())
+
+    # THEN neither stdout nor stderr contains "Traceback"
+    captured = capsys.readouterr()
+    assert "Traceback" not in stdout.getvalue()
+    assert "Traceback" not in captured.err
