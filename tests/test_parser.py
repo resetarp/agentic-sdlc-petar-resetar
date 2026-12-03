@@ -85,3 +85,15 @@ def test_input_be_001_2_s3_lowercase_card_is_not_in_the_notation():
     # THEN a ValueError is raised and its message contains "kd"
     with pytest.raises(ValueError, match="kd"):
         parse_line(line)
+
+
+def test_input_be_001_3_s1_three_cards():
+    """INPUT-BE-001.3-S1: Three cards (Ch 6.3)"""
+    # GIVEN the line "Black: 2H 3D 5S  White: 2C 3H 4S 8C AH"
+    line = "Black: 2H 3D 5S  White: 2C 3H 4S 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised with the exact message
+    with pytest.raises(ValueError) as error:
+        parse_line(line)
+    assert str(error.value) == "Black hand must contain exactly 5 cards, got 3"
