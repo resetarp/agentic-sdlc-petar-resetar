@@ -28,3 +28,8 @@ def test_input_story_002_s3_bad_last_line():
 @scenario(FEATURE, "INPUT-STORY-002-S4 No stack trace for bad input")
 def test_input_story_002_s4_no_stack_trace_for_bad_input():
     """INPUT-STORY-002-S4: No stack trace for bad input"""
+
+
+@scenario(FEATURE, "INPUT-STORY-002-S5 Blank lines are skipped")
+def test_input_story_002_s5_blank_lines_are_skipped():
+    """INPUT-STORY-002-S5: Blank lines are skipped"""
