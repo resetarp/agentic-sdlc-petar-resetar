@@ -52,3 +52,14 @@ def test_input_be_001_1_s2_colon_after_player_name_missing():
     # THEN a ValueError is raised
     with pytest.raises(ValueError):
         parse_line(line)
+
+
+def test_input_be_001_2_s1_ten_written_as_10():
+    """INPUT-BE-001.2-S1: Ten written as 10"""
+    # GIVEN the line "Black: 2H 3D 5S 9C 10D  White: 2C 3H 4S 8C AH"
+    line = "Black: 2H 3D 5S 9C 10D  White: 2C 3H 4S 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised and its message contains "10D"
+    with pytest.raises(ValueError, match="10D"):
+        parse_line(line)
