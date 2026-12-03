@@ -109,3 +109,10 @@ def line_contains(result, number, text):
 def program_ended(result):
     # THEN the process finished on its own (it did not time out waiting)
     assert result.returncode is not None
+
+
+@then(parsers.parse('neither stdout nor stderr contains "{text}"'))
+def no_text_anywhere(result, text):
+    # THEN the text appears in neither output stream
+    assert text not in result.stdout
+    assert text not in result.stderr

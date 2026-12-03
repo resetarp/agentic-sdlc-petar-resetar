@@ -22,3 +22,8 @@ Feature: INPUT-STORY-002 Keep processing after a bad line
     And line 1 is "White wins. - with high card: Ace"
     And line 2 starts with "Error: invalid input - "
     And the program ends after reading all input
+
+  Scenario: INPUT-STORY-002-S4 No stack trace for bad input
+    Given the program is started with "python3 -m poker_hands"
+    When the lines "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KD|Black: 2H 3D 5S 9C KX  White: 2C 3H 4S 8C AH|Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KH" are sent on stdin
+    Then neither stdout nor stderr contains "Traceback"

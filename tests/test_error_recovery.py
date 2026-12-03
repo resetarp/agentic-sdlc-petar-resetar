@@ -23,3 +23,8 @@ def test_input_story_002_s2_several_bad_lines_in_a_row():
 @scenario(FEATURE, "INPUT-STORY-002-S3 Bad last line")
 def test_input_story_002_s3_bad_last_line():
     """INPUT-STORY-002-S3: Bad last line"""
+
+
+@scenario(FEATURE, "INPUT-STORY-002-S4 No stack trace for bad input")
+def test_input_story_002_s4_no_stack_trace_for_bad_input():
+    """INPUT-STORY-002-S4: No stack trace for bad input"""
