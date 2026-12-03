@@ -43,3 +43,8 @@ def test_input_story_001_s6_same_card_in_both_hands():
 @scenario(FEATURE, "INPUT-STORY-001-S7 Line with only one hand")
 def test_input_story_001_s7_line_with_only_one_hand():
     """INPUT-STORY-001-S7: Line with only one hand"""
+
+
+@scenario(FEATURE, "INPUT-STORY-001-S8 Both hands with the same player name")
+def test_input_story_001_s8_both_hands_with_the_same_player_name():
+    """INPUT-STORY-001-S8: Both hands with the same player name"""
