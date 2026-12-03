@@ -22,6 +22,7 @@ _CATEGORY_NAMES = {
     HandCategory.TWO_PAIRS: "two pairs",
     HandCategory.THREE_OF_A_KIND: "three of a kind",
     HandCategory.FULL_HOUSE: "full house",
+    HandCategory.FOUR_OF_A_KIND: "four of a kind",
 }
 
 _CATEGORY_REASON_JOINERS = {
