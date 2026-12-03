@@ -97,3 +97,15 @@ def test_input_be_001_3_s1_three_cards():
     with pytest.raises(ValueError) as error:
         parse_line(line)
     assert str(error.value) == "Black hand must contain exactly 5 cards, got 3"
+
+
+def test_input_be_001_3_s2_six_cards_in_the_second_hand():
+    """INPUT-BE-001.3-S2: Six cards in the second hand"""
+    # GIVEN the line "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH 7D"
+    line = "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH 7D"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised with the exact message
+    with pytest.raises(ValueError) as error:
+        parse_line(line)
+    assert str(error.value) == "White hand must contain exactly 5 cards, got 6"
