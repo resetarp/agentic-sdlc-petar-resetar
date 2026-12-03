@@ -37,3 +37,19 @@ def test_game_fe_001_2_s2_several_lines_produce_verdicts_in_order():
         "Black wins. - with high card: 9\n"
         "Tie.\n"
     )
+
+
+def test_input_fe_001_1_s1_parser_error_becomes_an_error_line():
+    """INPUT-FE-001.1-S1: Parser error becomes an error line"""
+    # GIVEN stdin holds the line "Black: 2H 3D 5S  White: 2C 3H 4S 8C AH"
+    stdin = io.StringIO("Black: 2H 3D 5S  White: 2C 3H 4S 8C AH\n")
+    stdout = io.StringIO()
+
+    # WHEN main() runs
+    main(stdin, stdout)
+
+    # THEN stdout holds exactly one line: the parser's message wrapped
+    # as Ch 8.2 specifies
+    assert stdout.getvalue() == (
+        "Error: invalid input - Black hand must contain exactly 5 cards, got 3.\n"
+    )
