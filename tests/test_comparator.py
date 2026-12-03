@@ -207,6 +207,25 @@ def test_game_be_003_5_s1_full_house_beats_flush_reason_is_both_primary_ranks():
     assert result.kicker is None
 
 
+def test_game_be_003_5_s2_three_of_a_kind_beats_two_pairs_reason_is_the_three_rank():
+    """GAME-BE-003.5-S2: Three of a Kind win over Two Pairs, reason is the three-rank"""
+    # GIVEN Black is THREE_OF_A_KIND with key (7,) (valid input:
+    # Black: 7H 7D 7S KH 3C  White: AS AH 9S 9H QC) and White is
+    # TWO_PAIRS with key (14, 9, 12)
+    black = _ranked("Black", HandCategory.THREE_OF_A_KIND, (7,))
+    white = _ranked("White", HandCategory.TWO_PAIRS, (14, 9, 12))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins at THREE_OF_A_KIND, the reason is the winner's
+    # primary rank (the seven), and there is no kicker
+    assert result.winner == "Black"
+    assert result.category == HandCategory.THREE_OF_A_KIND
+    assert result.reason == (Rank.SEVEN,)
+    assert result.kicker is None
+
+
 def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
     """GAME-BE-002.4-S7: Two Pairs decided by the lower pair is not a kicker"""
     # GIVEN Black is TWO_PAIRS with key (13, 5, 3) (Kings and 5s,
