@@ -161,7 +161,7 @@ cd docs && make html
 
 ## Author
 
-Petar Resetar ([resetarp](https://github.com/resetarp))
+Petar Rešetar ([resetarp](https://github.com/resetarp))
 
 ## License
 

@@ -2,8 +2,8 @@
 
 # -- Project information -----------------------------------------------------
 project = "Poker Hands"
-copyright = "2026, Petar Resetar"
-author = "Petar Resetar"
+copyright = "2026, Petar Rešetar"
+author = "Petar Rešetar"
 release = "1.0.0"
 
 # -- General configuration ---------------------------------------------------
