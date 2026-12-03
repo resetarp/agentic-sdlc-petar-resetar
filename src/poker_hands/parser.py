@@ -34,9 +34,11 @@ def _parse_card(token: str) -> Card:
 
 def parse_line(line: str) -> tuple[Hand, Hand]:
     """Split a kata line into the Black and White hands."""
-    halves = line.strip().split("  ")
+    text = line.strip()
+    halves = text.split("  ")
     if len(halves) != 2:
-        raise ValueError(f"input line must hold two hands: {line!r}")
+        # Quote the line without its line ending (Ch 8.2).
+        raise ValueError(f"input line must hold two hands: {text!r}")
 
     hands = []
     owners: dict[str, str] = {}

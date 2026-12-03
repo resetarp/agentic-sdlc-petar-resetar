@@ -135,3 +135,16 @@ def test_input_be_001_4_s2_same_card_in_both_hands():
     assert "KD" in message
     assert "Black" in message
     assert "White" in message
+
+
+def test_input_be_001_1_s3_message_quotes_the_line_without_its_line_ending():
+    """INPUT-BE-001.1-S3: Error message quotes the line without its line ending"""
+    # GIVEN the line "garbage" with its line ending, as cli reads it
+    line = "garbage\n"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised whose message quotes the line without
+    # the line ending
+    with pytest.raises(ValueError) as error:
+        parse_line(line)
+    assert str(error.value) == "input line must hold two hands: 'garbage'"
