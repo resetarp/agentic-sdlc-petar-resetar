@@ -9,3 +9,8 @@ Feature: GAME-STORY-005 Straight flushes and royal flush
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: TH JH QH KH AH  White: 9S TS JS QS KS" is sent on stdin
     Then stdout contains exactly "Black wins. - with royal flush"
+
+  Scenario: GAME-STORY-005-S3 Higher Straight Flush wins
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 9H TH JH QH KH  White: 4D 5D 6D 7D 8D" is sent on stdin
+    Then stdout contains exactly "Black wins. - with straight flush: King"

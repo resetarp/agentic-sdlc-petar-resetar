@@ -18,3 +18,8 @@ def test_game_story_005_s1_straight_flush_beats_flush():
 @scenario(FEATURE, "GAME-STORY-005-S2 Royal Flush beats Straight Flush (QS-2)")
 def test_game_story_005_s2_royal_flush_beats_straight_flush_qs_2():
     """GAME-STORY-005-S2: Royal Flush beats Straight Flush (QS-2)"""
+
+
+@scenario(FEATURE, "GAME-STORY-005-S3 Higher Straight Flush wins")
+def test_game_story_005_s3_higher_straight_flush_wins():
+    """GAME-STORY-005-S3: Higher Straight Flush wins"""
