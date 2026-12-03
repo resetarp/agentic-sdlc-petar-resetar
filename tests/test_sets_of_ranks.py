@@ -18,3 +18,8 @@ def test_game_story_003_s1_full_house_beats_flush():
 @scenario(FEATURE, "GAME-STORY-003-S2 Three of a Kind beats Two Pairs")
 def test_game_story_003_s2_three_of_a_kind_beats_two_pairs():
     """GAME-STORY-003-S2: Three of a Kind beats Two Pairs"""
+
+
+@scenario(FEATURE, "GAME-STORY-003-S3 Four of a Kind beats Full House")
+def test_game_story_003_s3_four_of_a_kind_beats_full_house():
+    """GAME-STORY-003-S3: Four of a Kind beats Full House"""

@@ -9,3 +9,8 @@ Feature: GAME-STORY-003 Sets of equal ranks
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: 7H 7D 7S KH 3C  White: AS AH 9S 9H QC" is sent on stdin
     Then stdout contains exactly "Black wins. - with three of a kind: 7"
+
+  Scenario: GAME-STORY-003-S3 Four of a Kind beats Full House
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 9S 9H 9C 9D KH  White: 3H 3D 3C KS KD" is sent on stdin
+    Then stdout contains exactly "Black wins. - with four of a kind: 9"
