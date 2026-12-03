@@ -41,3 +41,14 @@ def test_input_be_001_1_s1_second_hand_missing():
     # THEN a ValueError is raised
     with pytest.raises(ValueError):
         parse_line(line)
+
+
+def test_input_be_001_1_s2_colon_after_player_name_missing():
+    """INPUT-BE-001.1-S2: Colon after the player name missing"""
+    # GIVEN the line "Black 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH"
+    line = "Black 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised
+    with pytest.raises(ValueError):
+        parse_line(line)
