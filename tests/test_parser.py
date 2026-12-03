@@ -109,3 +109,14 @@ def test_input_be_001_3_s2_six_cards_in_the_second_hand():
     with pytest.raises(ValueError) as error:
         parse_line(line)
     assert str(error.value) == "White hand must contain exactly 5 cards, got 6"
+
+
+def test_input_be_001_4_s1_duplicate_within_one_hand():
+    """INPUT-BE-001.4-S1: Duplicate within one hand"""
+    # GIVEN the line "Black: 2H 4S 4C 3D 4S  White: 2C 3H 4H 8C AH"
+    line = "Black: 2H 4S 4C 3D 4S  White: 2C 3H 4H 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised and its message contains "4S"
+    with pytest.raises(ValueError, match="4S"):
+        parse_line(line)

@@ -44,8 +44,13 @@ def parse_line(line: str) -> tuple[Hand, Hand]:
         if not parts or ":" not in parts[0]:
             raise ValueError(f"player name must end with a colon: {half!r}")
         player, _ = parts[0].split(":", 1)
-        cards = [_parse_card(token) for token in parts[1:]]
+        tokens = parts[1:]
+        cards = [_parse_card(token) for token in tokens]
         hands.append(Hand(player, cards))
+        for token in tokens:
+            if tokens.count(token) > 1:
+                # A single 52-card deck holds each card once (Ch 8.3 rule 4).
+                raise ValueError(f"duplicate card {token} in {player} hand")
 
     black, white = hands
     return black, white
