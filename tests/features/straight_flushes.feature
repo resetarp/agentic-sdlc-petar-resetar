@@ -29,3 +29,8 @@ Feature: GAME-STORY-005 Straight flushes and royal flush
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: AH 2H 3H 4H 5H  White: 9S 9D 9C 9H KD" is sent on stdin
     Then stdout contains exactly "Black wins. - with straight flush: 5"
+
+  Scenario: GAME-STORY-005-S7 Suited wheel is the lowest Straight Flush
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 2D 3D 4D 5D 6D  White: AH 2H 3H 4H 5H" is sent on stdin
+    Then stdout contains exactly "Black wins. - with straight flush: 6"
