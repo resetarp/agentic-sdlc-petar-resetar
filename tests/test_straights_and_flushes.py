@@ -23,3 +23,10 @@ def test_game_story_004_s2_flush_beats_straight():
 @scenario(FEATURE, "GAME-STORY-004-S3 Ace-low straight (wheel) beats a Pair")
 def test_game_story_004_s3_ace_low_straight_wheel_beats_a_pair():
     """GAME-STORY-004-S3: Ace-low straight (wheel) beats a Pair"""
+
+
+@scenario(
+    FEATURE, "GAME-STORY-004-S4 Wheel loses to the lowest regular straight (ADR-006)"
+)
+def test_game_story_004_s4_wheel_loses_to_the_lowest_regular_straight_adr_006():
+    """GAME-STORY-004-S4: Wheel loses to the lowest regular straight (ADR-006)"""

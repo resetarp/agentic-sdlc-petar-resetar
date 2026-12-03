@@ -14,3 +14,8 @@ Feature: GAME-STORY-004 Straights and flushes
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: AH 2D 3S 4C 5H  White: KC KH 7D 3D 9S" is sent on stdin
     Then stdout contains exactly "Black wins. - with straight: 5"
+
+  Scenario: GAME-STORY-004-S4 Wheel loses to the lowest regular straight (ADR-006)
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 2C 3D 4H 5S 6H  White: AH 2D 3S 4C 5H" is sent on stdin
+    Then stdout contains exactly "Black wins. - with straight: 6"
