@@ -1,0 +1,6 @@
+Feature: GAME-STORY-004 Straights and flushes
+
+  Scenario: GAME-STORY-004-S1 Straight beats Three of a Kind
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 4S 5H 6C 7D 8S  White: 9H 9D 9C KS 2H" is sent on stdin
+    Then stdout contains exactly "Black wins. - with straight: 8"

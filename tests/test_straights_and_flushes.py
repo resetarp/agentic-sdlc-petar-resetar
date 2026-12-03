@@ -1,0 +1,15 @@
+"""Step definitions for tests/features/straights_and_flushes.feature (GAME-STORY-004).
+
+Shared step definitions (given/when/then) live in conftest.py and are
+loaded automatically by pytest. This file only binds the
+GAME-STORY-004 scenarios to test functions.
+"""
+
+from pytest_bdd import scenario
+
+FEATURE = "features/straights_and_flushes.feature"
+
+
+@scenario(FEATURE, "GAME-STORY-004-S1 Straight beats Three of a Kind")
+def test_game_story_004_s1_straight_beats_three_of_a_kind():
+    """GAME-STORY-004-S1: Straight beats Three of a Kind"""
