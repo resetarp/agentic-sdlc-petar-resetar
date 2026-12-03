@@ -106,6 +106,11 @@ def rank_hand(hand: Hand) -> RankedHand:
     if not pair_ranks and all(
         ranks[i] - ranks[i + 1] == 1 for i in range(len(ranks) - 1)
     ):
+        if suited and ranks[0] == 14:
+            # 10-J-Q-K-A of one suit: Royal Flush, checked before
+            # Straight Flush; every Royal Flush ties, so the key is
+            # empty (ADR-004).
+            return RankedHand(hand.player, HandCategory.ROYAL_FLUSH, ())
         if suited:
             # Same-suit consecutive ranks: Straight Flush (Ch 8.1).
             return RankedHand(
