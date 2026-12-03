@@ -28,3 +28,8 @@ def test_input_story_001_s3_ten_written_as_10_instead_of_t():
 @scenario(FEATURE, "INPUT-STORY-001-S4 Unknown suit")
 def test_input_story_001_s4_unknown_suit():
     """INPUT-STORY-001-S4: Unknown suit"""
+
+
+@scenario(FEATURE, "INPUT-STORY-001-S5 Duplicate card within one hand")
+def test_input_story_001_s5_duplicate_card_within_one_hand():
+    """INPUT-STORY-001-S5: Duplicate card within one hand"""
