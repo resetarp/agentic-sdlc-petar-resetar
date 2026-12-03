@@ -48,3 +48,10 @@ def test_input_story_001_s7_line_with_only_one_hand():
 @scenario(FEATURE, "INPUT-STORY-001-S8 Both hands with the same player name")
 def test_input_story_001_s8_both_hands_with_the_same_player_name():
     """INPUT-STORY-001-S8: Both hands with the same player name"""
+
+
+@scenario(
+    FEATURE, "INPUT-STORY-001-S9 Unreadable line is quoted without its line ending"
+)
+def test_input_story_001_s9_unreadable_line_is_quoted_without_its_line_ending():
+    """INPUT-STORY-001-S9: Unreadable line is quoted without its line ending"""
