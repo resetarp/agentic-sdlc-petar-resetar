@@ -189,6 +189,24 @@ def test_game_be_002_4_s6_category_precedes_tie_check():
     assert result.kicker is None
 
 
+def test_game_be_003_5_s1_full_house_beats_flush_reason_is_both_primary_ranks():
+    """GAME-BE-003.5-S1: Full House win over Flush, reason is both primary ranks"""
+    # GIVEN Black is FULL_HOUSE with key (4, 2) (three 4s over pair 2s)
+    # and White is FLUSH with key (14, 12, 8, 3, 2)
+    black = _ranked("Black", HandCategory.FULL_HOUSE, (4, 2))
+    white = _ranked("White", HandCategory.FLUSH, (14, 12, 8, 3, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins at FULL_HOUSE, the reason is both primary ranks
+    # (Rank.FOUR and Rank.TWO), and no kicker is set (decided by category)
+    assert result.winner == "Black"
+    assert result.category == HandCategory.FULL_HOUSE
+    assert result.reason == (Rank.FOUR, Rank.TWO)
+    assert result.kicker is None
+
+
 def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
     """GAME-BE-002.4-S7: Two Pairs decided by the lower pair is not a kicker"""
     # GIVEN Black is TWO_PAIRS with key (13, 5, 3) (Kings and 5s,
