@@ -35,3 +35,13 @@ Feature: INPUT-STORY-001 Reject malformed input with a clear message
     And it starts with "Error: invalid input - "
     And it contains "4S"
     And no verdict is printed
+
+  Scenario: INPUT-STORY-001-S6 Same card in both hands
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KD" is sent on stdin
+    Then stdout contains exactly one line
+    And it starts with "Error: invalid input - "
+    And it contains "KD"
+    And it contains "Black"
+    And it contains "White"
+    And no verdict is printed

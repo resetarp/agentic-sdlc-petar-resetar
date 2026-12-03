@@ -33,3 +33,8 @@ def test_input_story_001_s4_unknown_suit():
 @scenario(FEATURE, "INPUT-STORY-001-S5 Duplicate card within one hand")
 def test_input_story_001_s5_duplicate_card_within_one_hand():
     """INPUT-STORY-001-S5: Duplicate card within one hand"""
+
+
+@scenario(FEATURE, "INPUT-STORY-001-S6 Same card in both hands")
+def test_input_story_001_s6_same_card_in_both_hands():
+    """INPUT-STORY-001-S6: Same card in both hands"""
