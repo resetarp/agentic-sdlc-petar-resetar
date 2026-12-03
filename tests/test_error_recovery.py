@@ -33,3 +33,8 @@ def test_input_story_002_s4_no_stack_trace_for_bad_input():
 @scenario(FEATURE, "INPUT-STORY-002-S5 Blank lines are skipped")
 def test_input_story_002_s5_blank_lines_are_skipped():
     """INPUT-STORY-002-S5: Blank lines are skipped"""
+
+
+@scenario(FEATURE, "INPUT-STORY-002-S6 Exit status is 0 even when a line had an error")
+def test_input_story_002_s6_exit_status_is_0_even_when_a_line_had_an_error():
+    """INPUT-STORY-002-S6: Exit status is 0 even when a line had an error"""

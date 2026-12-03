@@ -116,3 +116,9 @@ def no_text_anywhere(result, text):
     # THEN the text appears in neither output stream
     assert text not in result.stdout
     assert text not in result.stderr
+
+
+@then(parsers.parse("the process exits with status {status:d}"))
+def exit_status(result, status):
+    # THEN the process exit status is the expected one
+    assert result.returncode == status

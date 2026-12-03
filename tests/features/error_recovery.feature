@@ -32,3 +32,8 @@ Feature: INPUT-STORY-002 Keep processing after a bad line
     Given the program is started with "python3 -m poker_hands"
     When the lines "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH||   |Black: 2H 3D 5S 9C KD  White: 2D 3H 5C 9S KH" are sent on stdin
     Then stdout holds the lines "White wins. - with high card: Ace|Tie."
+
+  Scenario: INPUT-STORY-002-S6 Exit status is 0 even when a line had an error
+    Given the program is started with "python3 -m poker_hands"
+    When the lines "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH|Black: 2H 3D 5S  White: 2C 3H 4S 8C AH|Black: 2H 3D 5S 9C KD  White: 2D 3H 5C 9S KH" are sent on stdin
+    Then the process exits with status 0
