@@ -49,3 +49,21 @@ def no_verdict(result):
     assert not any(
         "wins." in line or "Tie." in line for line in result.stdout.splitlines()
     )
+
+
+@then("stdout contains exactly one line")
+def one_line(result):
+    # THEN the program printed a single line
+    assert len(result.stdout.splitlines()) == 1
+
+
+@then(parsers.parse('it starts with "{prefix}"'))
+def starts_with(result, prefix):
+    # THEN that line begins with the expected text
+    assert result.stdout.startswith(prefix)
+
+
+@then(parsers.parse('it contains "{text}"'))
+def contains(result, text):
+    # THEN that line names the expected token, card or player
+    assert text in result.stdout

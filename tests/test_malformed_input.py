@@ -18,3 +18,8 @@ def test_input_story_001_s1_too_few_cards_ch_6_3():
 @scenario(FEATURE, "INPUT-STORY-001-S2 Too many cards")
 def test_input_story_001_s2_too_many_cards():
     """INPUT-STORY-001-S2: Too many cards"""
+
+
+@scenario(FEATURE, "INPUT-STORY-001-S3 Ten written as 10 instead of T")
+def test_input_story_001_s3_ten_written_as_10_instead_of_t():
+    """INPUT-STORY-001-S3: Ten written as 10 instead of T"""
