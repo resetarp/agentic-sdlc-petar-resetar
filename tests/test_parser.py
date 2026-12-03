@@ -148,3 +148,15 @@ def test_input_be_001_1_s3_message_quotes_the_line_without_its_line_ending():
     with pytest.raises(ValueError) as error:
         parse_line(line)
     assert str(error.value) == "input line must hold two hands: 'garbage'"
+
+
+def test_input_be_001_5_s1_both_hands_with_the_same_player_name():
+    """INPUT-BE-001.5-S1: Both hands with the same player name"""
+    # GIVEN the line "Black: 2H 3D 5S 9C KD  Black: 2C 3H 4S 8C AH"
+    line = "Black: 2H 3D 5S 9C KD  Black: 2C 3H 4S 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised with the exact message
+    with pytest.raises(ValueError) as error:
+        parse_line(line)
+    assert str(error.value) == "both hands belong to Black"
