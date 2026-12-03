@@ -137,6 +137,8 @@ must continue with the next line (Ch 8.2).
 - **Straight Flush definition (Ch 12).** Any same-suit straight other than 10-J-Q-K-A, including the suited wheel A-2-3-4-5, where the Ace counts as 1 (ADR-006).
 - **Error line format (Ch 8.2, Ch 6.3).** A parser error is printed as `Error: invalid input - <message>.` with a plain hyphen; any other exception as `Error: <message>`.
 - **Wrong-count message (Ch 8.2, Ch 6.3).** `<Player> hand must contain exactly 5 cards, got <N>`, e.g. `Error: invalid input - Black hand must contain exactly 5 cards, got 3.`
+- **Player names (Ch 8.3 rule 5, approved by the user).** Both player names must be non-empty and different. `Black: ...  Black: ...` is rejected with `both hands belong to Black`, and an empty name with `player name must not be empty: '<hand>'`. See INPUT-BE-001.5.
+- **Error messages quote input without its line ending (Ch 8.2).** A message that quotes the line or a hand never contains the trailing newline, e.g. `input line must hold two hands: 'garbage'`. See INPUT-BE-001.1-S3.
 - **Blank lines and exit status (Ch 8.2, Ch 5.3).** Blank or whitespace-only lines are skipped without output. The process exits with status 0 once all input is read, even if some lines produced error lines.
 - **Ten displays as `10`.** Jack, Queen, King, and Ace are spelled out in full. All other ranks display as their integer value.
 - **Ace-low straight follows ADR-006.** The ranker detects `[2, 3, 4, 5, 14]` explicitly and uses tiebreaker key `(5, 4, 3, 2, 1)`. The suited wheel (A-2-3-4-5 of one suit) is the lowest Straight Flush with the same key (GAME-STORY-005-S6, S7).

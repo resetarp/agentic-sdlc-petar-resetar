@@ -43,13 +43,13 @@ SO THAT I can see what to fix instead of getting a crash or a wrong verdict
 - Ch 3.3 Player to Poker Hands (input format and card notation)
 - Ch 5.3 `parser`, `cli`
 - Ch 6.3 Runtime scenario "Malformed Input"
-- Ch 8.2 Error Handling, Ch 8.3 Validation (rules 1 to 4)
+- Ch 8.2 Error Handling, Ch 8.3 Validation (rules 1 to 5)
 - ADR-005 (validate input exclusively in the parser)
 - Ch 11.1 R-3 (parser accepts malformed input silently), Ch 11.2 TD-2
 
 **Scope**
 
-- In scope: the four validation rules of Ch 8.3 for a single input line, and
+- In scope: the five validation rules of Ch 8.3 for a single input line, and
   the `cli` printing one `Error:` line for it.
 - Out of scope: processing further lines after a bad line, unexpected
   exceptions, stack traces, blank lines and the exit status (INPUT-STORY-002).
@@ -156,6 +156,32 @@ SO THAT I can see what to fix instead of getting a crash or a wrong verdict
 * stdout contains exactly one line
 * it starts with `Error: invalid input - `
 
+### SCENARIO 8: Both hands with the same player name
+
+**Scenario ID**: INPUT-STORY-001-S8
+
+**GIVEN**
+* the program is started with `python3 -m poker_hands`
+
+**WHEN**
+* the line `Black: 2H 3D 5S 9C KD  Black: 2C 3H 4S 8C AH` is sent on stdin
+
+**THEN**
+* stdout contains exactly `Error: invalid input - both hands belong to Black.`
+
+### SCENARIO 9: Unreadable line is quoted without its line ending
+
+**Scenario ID**: INPUT-STORY-001-S9
+
+**GIVEN**
+* the program is started with `python3 -m poker_hands`
+
+**WHEN**
+* the line `garbage` is sent on stdin
+
+**THEN**
+* stdout contains exactly `Error: invalid input - input line must hold two hands: 'garbage'.`
+
 In every scenario above, no line on stdout contains `wins.` or `Tie.`.
 
 ---
@@ -178,14 +204,14 @@ OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 **Scenario ID**: INPUT-INFRA-001.1-S1
 
 **GIVEN**
-* `tests/features/malformed_input.feature` contains INPUT-STORY-001-S1 to S7
+* `tests/features/malformed_input.feature` contains INPUT-STORY-001-S1 to S9
 * the `kata-tests` image has been rebuilt
 
 **WHEN**
 * `docker run --rm kata-tests` is run
 
 **THEN**
-* the seven scenarios are collected and reported by their names
+* the nine scenarios are collected and reported by their names
 * all GAME-STORY scenarios still pass
 
 ### SCENARIO 2: Container suite collects the new scenarios with no Dockerfile change
@@ -199,7 +225,7 @@ OC-2, QS-5, Ch 7.5 Docker image as build and test environment
 * `docker run --rm kata-tests` is run
 
 **THEN**
-* the pytest output contains INPUT-STORY-001-S1 to S7
+* the pytest output contains INPUT-STORY-001-S1 to S9
 * the `Dockerfile` is unchanged
 
 #### Deployment, data store, events and monitoring: no new work
@@ -252,6 +278,20 @@ SO THAT nothing downstream receives a half-parsed line
 
 **THEN**
 * a `ValueError` is raised
+
+### SCENARIO 3: Error message quotes the line without its line ending
+
+**Scenario ID**: INPUT-BE-001.1-S3
+
+**GIVEN**
+* the line `garbage` followed by its line ending, as `cli` reads it from stdin (`"garbage\n"`)
+
+**WHEN**
+* `parse_line` is called
+
+**THEN**
+* a `ValueError` is raised
+* its message is `input line must hold two hands: 'garbage'`
 
 #### INPUT-BE-001.2: Reject unknown card tokens
 
@@ -387,6 +427,48 @@ one hand or shared by both hands", ADR-005, R-3
 * a `ValueError` is raised
 * its message contains `KD`, `Black` and `White`
 
+
+---
+
+#### INPUT-BE-001.5: Reject empty or repeated player names
+
+```
+AS A developer
+I WANT `parse_line` to reject a line whose two player names are the same, or where a name is empty
+SO THAT every verdict names exactly one hand
+```
+
+**Architecture references**: Ch 8.3 rule 5, Ch 8.2 "Empty player name, or
+both hands with the same name", Ch 3.3, ADR-005
+
+### SCENARIO 1: Both hands with the same player name
+
+**Scenario ID**: INPUT-BE-001.5-S1
+
+**GIVEN**
+* the line `Black: 2H 3D 5S 9C KD  Black: 2C 3H 4S 8C AH`
+
+**WHEN**
+* `parse_line` is called
+
+**THEN**
+* a `ValueError` is raised
+* its message is `both hands belong to Black`
+
+### SCENARIO 2: Empty player name
+
+**Scenario ID**: INPUT-BE-001.5-S2
+
+**GIVEN**
+* the line `: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH`
+
+**WHEN**
+* `parse_line` is called
+
+**THEN**
+* a `ValueError` is raised
+* its message is `player name must not be empty: ': 2H 3D 5S 9C KD'`
+
 ---
 
 ### FE sub-stories
@@ -434,9 +516,9 @@ SO THAT I can see at once what was wrong with my input
 ### Implementation order
 
 1. INPUT-INFRA-001.1: add `tests/features/malformed_input.feature`
-2. INPUT-BE-001.1 to 001.4: parser rules 1 to 4 (Ch 8.3), in that order
+2. INPUT-BE-001.1 to 001.5: parser rules 1 to 5 (Ch 8.3), in that order
 3. INPUT-FE-001.1: error line in `cli`
-4. INPUT-STORY-001-S1 to S7 end to end, plus all GAME-STORY scenarios as regression
+4. INPUT-STORY-001-S1 to S9 end to end, plus all GAME-STORY scenarios as regression
 
 ### Traceability check
 
@@ -449,10 +531,13 @@ SO THAT I can see at once what was wrong with my input
 | INPUT-STORY-001-S5 | INPUT-STORY-001 | Ch 8.3 rule 4, R-3 | one line; prefix; card named |
 | INPUT-STORY-001-S6 | INPUT-STORY-001 | Ch 8.3 rule 4, Ch 8.2 | one line; prefix; card and both players named |
 | INPUT-STORY-001-S7 | INPUT-STORY-001 | Ch 8.3 rule 1, FR-1 | one line; prefix |
+| INPUT-STORY-001-S8 | INPUT-STORY-001 | Ch 8.3 rule 5, Ch 8.2 | exact error line |
+| INPUT-STORY-001-S9 | INPUT-STORY-001 | Ch 8.3 rule 1, Ch 8.2 | exact error line, no line ending quoted |
 | INPUT-INFRA-001.1-S1 | INPUT-INFRA-001.1 | Ch 8.5, OC-2, Ch 7.5 | tests/features/malformed_input.feature collected; GAME still passes |
 | INPUT-INFRA-001.1-S2 | INPUT-INFRA-001.1 | Ch 7.5 | Dockerfile unchanged; IDs in output |
 | INPUT-BE-001.1-S1 | INPUT-BE-001.1 | Ch 8.3 rule 1 | ValueError |
 | INPUT-BE-001.1-S2 | INPUT-BE-001.1 | Ch 8.3 rule 1, Ch 3.3 | ValueError |
+| INPUT-BE-001.1-S3 | INPUT-BE-001.1 | Ch 8.3 rule 1, Ch 8.2 | exact ValueError message, no line ending |
 | INPUT-BE-001.2-S1 | INPUT-BE-001.2 | Ch 8.2, TC-7 | ValueError naming `10D` |
 | INPUT-BE-001.2-S2 | INPUT-BE-001.2 | Ch 8.2, TC-7 | ValueError naming `KX` |
 | INPUT-BE-001.2-S3 | INPUT-BE-001.2 | Ch 8.2, Ch 12 Card Notation | ValueError naming `kd` |
@@ -460,10 +545,12 @@ SO THAT I can see at once what was wrong with my input
 | INPUT-BE-001.3-S2 | INPUT-BE-001.3 | Ch 8.2, TC-6 | exact ValueError message, count 6 |
 | INPUT-BE-001.4-S1 | INPUT-BE-001.4 | Ch 8.3 rule 4 | ValueError naming `4S` |
 | INPUT-BE-001.4-S2 | INPUT-BE-001.4 | Ch 8.3 rule 4, Ch 8.2 | ValueError naming `KD`, Black, White |
+| INPUT-BE-001.5-S1 | INPUT-BE-001.5 | Ch 8.3 rule 5, Ch 8.2 | exact ValueError message |
+| INPUT-BE-001.5-S2 | INPUT-BE-001.5 | Ch 8.3 rule 5, Ch 8.2 | ValueError naming the empty name |
 | INPUT-FE-001.1-S1 | INPUT-FE-001.1 | Ch 6.3, Ch 8.2 | exact error line |
 | INPUT-FE-001.1-S2 | INPUT-FE-001.1 | Ch 5.3 cli | verdict unchanged |
 
-Result: all 20 scenarios have an architecture reference, a parent and a
+Result: all 25 scenarios have an architecture reference, a parent and a
 concrete assertion. Each malformed line has exactly one problem.
 
 ---
