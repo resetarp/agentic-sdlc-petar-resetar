@@ -308,6 +308,22 @@ def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
     assert result.kicker is None
 
 
+def test_game_be_004_4_s5_identical_flush_hands_are_a_tie():
+    """GAME-BE-004.4-S5: Identical flush hands are a tie"""
+    # GIVEN Black is FLUSH with key (14, 9, 6, 4, 2) and White is
+    # FLUSH with key (14, 9, 6, 4, 2) (valid input:
+    # Black: AH 9H 6H 4H 2H  White: AS 9S 6S 4S 2S)
+    black = _ranked("Black", HandCategory.FLUSH, (14, 9, 6, 4, 2))
+    white = _ranked("White", HandCategory.FLUSH, (14, 9, 6, 4, 2))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN the result is a tie with no winner
+    assert result.is_tie is True
+    assert result.winner is None
+
+
 def test_game_be_004_4_s4_flush_decided_by_second_card_reason_is_that_card():
     """GAME-BE-004.4-S4: Flush decided by second card, reason is that card"""
     # GIVEN Black is FLUSH with key (14, 9, 6, 4, 2) and White is
