@@ -120,3 +120,18 @@ def test_input_be_001_4_s1_duplicate_within_one_hand():
     # THEN a ValueError is raised and its message contains "4S"
     with pytest.raises(ValueError, match="4S"):
         parse_line(line)
+
+
+def test_input_be_001_4_s2_same_card_in_both_hands():
+    """INPUT-BE-001.4-S2: Same card in both hands"""
+    # GIVEN the line "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KD"
+    line = "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KD"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised naming KD and both players
+    with pytest.raises(ValueError) as error:
+        parse_line(line)
+    message = str(error.value)
+    assert "KD" in message
+    assert "Black" in message
+    assert "White" in message

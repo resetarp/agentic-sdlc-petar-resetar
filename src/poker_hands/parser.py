@@ -39,6 +39,7 @@ def parse_line(line: str) -> tuple[Hand, Hand]:
         raise ValueError(f"input line must hold two hands: {line!r}")
 
     hands = []
+    owners: dict[str, str] = {}
     for half in halves:
         parts = half.split()
         if not parts or ":" not in parts[0]:
@@ -48,9 +49,15 @@ def parse_line(line: str) -> tuple[Hand, Hand]:
         cards = [_parse_card(token) for token in tokens]
         hands.append(Hand(player, cards))
         for token in tokens:
+            # A single 52-card deck holds each card once, so a card may
+            # not repeat within a hand or across both (Ch 8.3 rule 4).
+            owner = owners.setdefault(token, player)
             if tokens.count(token) > 1:
-                # A single 52-card deck holds each card once (Ch 8.3 rule 4).
                 raise ValueError(f"duplicate card {token} in {player} hand")
+            if owner != player:
+                raise ValueError(
+                    f"duplicate card {token} in both {owner} and {player} hands"
+                )
 
     black, white = hands
     return black, white
