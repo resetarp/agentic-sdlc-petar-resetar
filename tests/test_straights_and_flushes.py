@@ -40,3 +40,8 @@ def test_game_story_004_s5_higher_straight_wins():
 @scenario(FEATURE, "GAME-STORY-004-S6 Flush decided by second card")
 def test_game_story_004_s6_flush_decided_by_second_card():
     """GAME-STORY-004-S6: Flush decided by second card"""
+
+
+@scenario(FEATURE, "GAME-STORY-004-S7 Two equal straights are a tie (QS-3)")
+def test_game_story_004_s7_two_equal_straights_are_a_tie_qs_3():
+    """GAME-STORY-004-S7: Two equal straights are a tie (QS-3)"""

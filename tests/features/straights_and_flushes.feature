@@ -29,3 +29,8 @@ Feature: GAME-STORY-004 Straights and flushes
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: AH 9H 6H 4H 2H  White: AD 8D 6D 4D 2D" is sent on stdin
     Then stdout contains exactly "Black wins. - with flush: 9"
+
+  Scenario: GAME-STORY-004-S7 Two equal straights are a tie (QS-3)
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 4S 5H 6C 7D 8S  White: 4D 5C 6H 7S 8H" is sent on stdin
+    Then stdout contains exactly "Tie."
