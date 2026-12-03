@@ -266,6 +266,27 @@ def test_game_be_004_4_s1_straight_beats_three_of_a_kind_reason_is_the_high_card
     assert result.kicker is None
 
 
+def test_game_be_004_4_s2_wheel_beats_pair_reason_is_the_high_card_of_the_wheel():
+    """GAME-BE-004.4-S2: Wheel beats Pair, reason is 5, the high card of the wheel"""
+    # GIVEN Black is STRAIGHT with key (5, 4, 3, 2, 1) (the wheel,
+    # valid input: Black: AH 2D 3S 4C 5H) and White is PAIR with key
+    # (13, 9, 7, 3) (valid input: White: KC KH 7D 3D 9S)
+    black = _ranked("Black", HandCategory.STRAIGHT, (5, 4, 3, 2, 1))
+    white = _ranked("White", HandCategory.PAIR, (13, 9, 7, 3))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins at the higher category STRAIGHT, the reason is
+    # the winner's single primary rank (the Five, the high card of the
+    # wheel, Ace counted as 1 per ADR-006), and the game was decided
+    # by the category alone so there is no kicker
+    assert result.winner == "Black"
+    assert result.category == HandCategory.STRAIGHT
+    assert result.reason == (Rank.FIVE,)
+    assert result.kicker is None
+
+
 def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
     """GAME-BE-002.4-S7: Two Pairs decided by the lower pair is not a kicker"""
     # GIVEN Black is TWO_PAIRS with key (13, 5, 3) (Kings and 5s,
