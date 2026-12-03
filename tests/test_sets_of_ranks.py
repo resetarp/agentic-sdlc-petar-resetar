@@ -13,3 +13,8 @@ FEATURE = "features/sets_of_ranks.feature"
 @scenario(FEATURE, "GAME-STORY-003-S1 Full House beats Flush")
 def test_game_story_003_s1_full_house_beats_flush():
     """GAME-STORY-003-S1: Full House beats Flush (kata sample 2)"""
+
+
+@scenario(FEATURE, "GAME-STORY-003-S2 Three of a Kind beats Two Pairs")
+def test_game_story_003_s2_three_of_a_kind_beats_two_pairs():
+    """GAME-STORY-003-S2: Three of a Kind beats Two Pairs"""
