@@ -226,6 +226,25 @@ def test_game_be_003_5_s2_three_of_a_kind_beats_two_pairs_reason_is_the_three_ra
     assert result.kicker is None
 
 
+def test_game_be_003_5_s3_four_of_a_kind_beats_full_house_reason_is_the_quad_rank():
+    """GAME-BE-003.5-S3: Four of a Kind win over Full House, reason is the quad rank"""
+    # GIVEN Black is FOUR_OF_A_KIND with key (9,) (valid input:
+    # Black: 9S 9H 9C 9D KH  White: 3H 3D 3C KS KD)
+    # and White is FULL_HOUSE with key (3, 13)
+    black = _ranked("Black", HandCategory.FOUR_OF_A_KIND, (9,))
+    white = _ranked("White", HandCategory.FULL_HOUSE, (3, 13))
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN Black wins at FOUR_OF_A_KIND, the reason is the quad rank
+    # (Rank.NINE), and no kicker is set (decided by category)
+    assert result.winner == "Black"
+    assert result.category == HandCategory.FOUR_OF_A_KIND
+    assert result.reason == (Rank.NINE,)
+    assert result.kicker is None
+
+
 def test_game_be_002_4_s7_two_pairs_decided_by_the_lower_pair_is_not_a_kicker():
     """GAME-BE-002.4-S7: Two Pairs decided by the lower pair is not a kicker"""
     # GIVEN Black is TWO_PAIRS with key (13, 5, 3) (Kings and 5s,
