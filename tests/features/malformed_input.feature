@@ -5,3 +5,9 @@ Feature: INPUT-STORY-001 Reject malformed input with a clear message
     When the line "Black: 2H 3D 5S  White: 2C 3H 4S 8C AH" is sent on stdin
     Then stdout contains exactly "Error: invalid input - Black hand must contain exactly 5 cards, got 3."
     And no verdict is printed
+
+  Scenario: INPUT-STORY-001-S2 Too many cards
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: 2H 3D 5S 9C KD 7H  White: 2C 3H 4S 8C AH" is sent on stdin
+    Then stdout contains exactly "Error: invalid input - Black hand must contain exactly 5 cards, got 6."
+    And no verdict is printed

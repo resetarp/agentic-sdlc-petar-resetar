@@ -13,3 +13,8 @@ FEATURE = "features/malformed_input.feature"
 @scenario(FEATURE, "INPUT-STORY-001-S1 Too few cards (Ch 6.3)")
 def test_input_story_001_s1_too_few_cards_ch_6_3():
     """INPUT-STORY-001-S1: Too few cards (Ch 6.3)"""
+
+
+@scenario(FEATURE, "INPUT-STORY-001-S2 Too many cards")
+def test_input_story_001_s2_too_many_cards():
+    """INPUT-STORY-001-S2: Too many cards"""
