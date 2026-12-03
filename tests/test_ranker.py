@@ -526,3 +526,12 @@ def test_game_be_005_1_s4_suited_wheel_is_a_straight_flush():
     # (ADR-006): key (5, 4, 3, 2, 1)
     assert ranked.category == HandCategory.STRAIGHT_FLUSH
     assert ranked.tiebreaker_key == (5, 4, 3, 2, 1)
+
+
+def test_game_be_005_2_s1_table_entries_for_straight_flush_and_royal_flush():
+    """GAME-BE-005.2-S1: Table entries for Straight Flush and Royal Flush"""
+    # GIVEN the primary-rank table in ranker
+    # WHEN it is read for STRAIGHT_FLUSH and ROYAL_FLUSH
+    # THEN STRAIGHT_FLUSH maps to 1 and ROYAL_FLUSH maps to 0
+    assert PRIMARY_RANKS[HandCategory.STRAIGHT_FLUSH] == 1
+    assert PRIMARY_RANKS[HandCategory.ROYAL_FLUSH] == 0
