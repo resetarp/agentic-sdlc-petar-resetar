@@ -93,4 +93,12 @@ def rank_hand(hand: Hand) -> RankedHand:
             HandCategory.TWO_PAIRS,
             (high, low, kicker),
         )
+    if not pair_ranks and all(
+        ranks[i] - ranks[i + 1] == 1 for i in range(len(ranks) - 1)
+    ):
+        return RankedHand(
+            hand.player,
+            HandCategory.STRAIGHT,
+            tuple(ranks),
+        )
     return RankedHand(hand.player, HandCategory.HIGH_CARD, tuple(ranks))
