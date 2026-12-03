@@ -18,3 +18,8 @@ def test_input_story_002_s1_bad_line_between_two_good_lines():
 @scenario(FEATURE, "INPUT-STORY-002-S2 Several bad lines in a row")
 def test_input_story_002_s2_several_bad_lines_in_a_row():
     """INPUT-STORY-002-S2: Several bad lines in a row"""
+
+
+@scenario(FEATURE, "INPUT-STORY-002-S3 Bad last line")
+def test_input_story_002_s3_bad_last_line():
+    """INPUT-STORY-002-S3: Bad last line"""

@@ -14,3 +14,11 @@ Feature: INPUT-STORY-002 Keep processing after a bad line
     And line 2 starts with "Error: invalid input - "
     And line 2 contains "KX"
     And line 3 is "Black wins. - with high card: 9"
+
+  Scenario: INPUT-STORY-002-S3 Bad last line
+    Given the program is started with "python3 -m poker_hands"
+    When the lines "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH|Black: 2H 3D 5S 9C KD" are sent on stdin
+    Then stdout holds 2 lines
+    And line 1 is "White wins. - with high card: Ace"
+    And line 2 starts with "Error: invalid input - "
+    And the program ends after reading all input

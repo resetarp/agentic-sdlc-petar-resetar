@@ -103,3 +103,9 @@ def line_starts_with(result, number, prefix):
 def line_contains(result, number, text):
     # THEN the numbered stdout line (1-based) contains the text
     assert text in result.stdout.splitlines()[number - 1]
+
+
+@then("the program ends after reading all input")
+def program_ended(result):
+    # THEN the process finished on its own (it did not time out waiting)
+    assert result.returncode is not None
