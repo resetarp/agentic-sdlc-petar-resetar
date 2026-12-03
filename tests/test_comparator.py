@@ -400,3 +400,18 @@ def test_game_be_005_3_s2_royal_flush_beats_straight_flush_reason_is_empty():
     assert result.category == HandCategory.ROYAL_FLUSH
     assert result.reason == ()
     assert result.kicker is None
+
+
+def test_game_be_005_3_s3_two_royal_flushes_are_a_tie():
+    """GAME-BE-005.3-S3: Two Royal Flushes are a tie"""
+    # GIVEN Black and White are both ROYAL_FLUSH with key () (valid
+    # input: Black: TH JH QH KH AH  White: TC JC QC KC AC)
+    black = _ranked("Black", HandCategory.ROYAL_FLUSH, ())
+    white = _ranked("White", HandCategory.ROYAL_FLUSH, ())
+
+    # WHEN compare(black, white) is called
+    result = compare(black, white)
+
+    # THEN the result is a tie with no winner
+    assert result.is_tie is True
+    assert result.winner is None
