@@ -23,3 +23,8 @@ def test_input_story_001_s2_too_many_cards():
 @scenario(FEATURE, "INPUT-STORY-001-S3 Ten written as 10 instead of T")
 def test_input_story_001_s3_ten_written_as_10_instead_of_t():
     """INPUT-STORY-001-S3: Ten written as 10 instead of T"""
+
+
+@scenario(FEATURE, "INPUT-STORY-001-S4 Unknown suit")
+def test_input_story_001_s4_unknown_suit():
+    """INPUT-STORY-001-S4: Unknown suit"""
