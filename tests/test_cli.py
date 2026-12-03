@@ -85,3 +85,16 @@ def test_input_fe_002_1_s1_error_line_then_a_verdict():
         "Error: invalid input - Black hand must contain exactly 5 cards, got 3.\n"
         "White wins. - with high card: Ace\n"
     )
+
+
+def test_input_fe_002_1_s2_blank_line_produces_no_output():
+    """INPUT-FE-002.1-S2: Blank line produces no output"""
+    # GIVEN stdin holds an empty line, a game line and an empty line
+    stdin = io.StringIO("\nBlack: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH\n\n")
+    stdout = io.StringIO()
+
+    # WHEN main() runs
+    main(stdin, stdout)
+
+    # THEN stdout holds exactly one line: the verdict
+    assert stdout.getvalue() == "White wins. - with high card: Ace\n"

@@ -15,6 +15,9 @@ from poker_hands.ranker import rank_hand
 def main(stdin=sys.stdin, stdout=sys.stdout) -> None:
     """Read game lines from stdin and write one verdict per line."""
     for line in stdin:
+        if not line.strip():
+            # Blank or whitespace-only lines are skipped (Ch 8.2).
+            continue
         try:
             black, white = parse_line(line)
         except ValueError as error:
