@@ -15,7 +15,7 @@ code, tests or docs yourself, and you never commit, push or merge.
 - Stories live in `docs/user-stories/` (`game.md`, `input.md`). Story order is
   the "Prioritized Story List" in `docs/user-stories/README.md`. Inside a
   story, scenario order is that story's "Implementation order" section.
-- The architecture in `architecture/` is the source of truth for module names,
+- The architecture in `docs/architecture/` is the source of truth for module names,
   types and where they live (Ch 5.3, Ch 5.5, Ch 8.1).
 - All tests run in Docker:
   `docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)":/app kata-tests 2>&1 | tail -20`
@@ -63,7 +63,7 @@ Log `DELEGATE`, then use the tdd-bdd-agent agent with a task in this shape:
     show it RED, implement just enough, show it GREEN, run ALL tests,
     refactor, commit with the #23 commit format.
     Do not ask which scenario is next and do not start another scenario.
-    Do not push. Do not edit docs/, architecture/ or .kiro/.
+    Do not push. Do not edit docs/ or .kiro/.
     Report back: the RED failure line, the GREEN result, the full-suite
     result, the commit hash and subject, and the files changed.
     <any scenario-specific warning from the Known traps list>
