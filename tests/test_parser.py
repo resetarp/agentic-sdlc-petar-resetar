@@ -74,3 +74,14 @@ def test_input_be_001_2_s2_unknown_suit_letter():
     # THEN a ValueError is raised and its message contains "KX"
     with pytest.raises(ValueError, match="KX"):
         parse_line(line)
+
+
+def test_input_be_001_2_s3_lowercase_card_is_not_in_the_notation():
+    """INPUT-BE-001.2-S3: Lowercase card is not in the notation"""
+    # GIVEN the line "Black: 2H 3D 5S 9C kd  White: 2C 3H 4S 8C AH"
+    line = "Black: 2H 3D 5S 9C kd  White: 2C 3H 4S 8C AH"
+
+    # WHEN parse_line is called
+    # THEN a ValueError is raised and its message contains "kd"
+    with pytest.raises(ValueError, match="kd"):
+        parse_line(line)
