@@ -236,3 +236,27 @@ def test_game_be_002_2_s1_two_pairs_classified_with_correct_key():
     # THEN the category is TWO_PAIRS and the tiebreaker key is (11, 8, 3)
     assert ranked.category == HandCategory.TWO_PAIRS
     assert ranked.tiebreaker_key == (11, 8, 3)
+
+
+def test_game_be_003_2_s2_three_rank_comes_first_regardless_of_card_order():
+    """GAME-BE-003.2-S2: Three-rank comes first regardless of card order"""
+    # GIVEN a Hand built directly with KS KC 2H KD 2S
+    # (pair 2s dealt before the third King)
+    hand = _hand(
+        [
+            Card(Rank.KING, Suit.SPADES),
+            Card(Rank.KING, Suit.CLUBS),
+            Card(Rank.TWO, Suit.HEARTS),
+            Card(Rank.KING, Suit.DIAMONDS),
+            Card(Rank.TWO, Suit.SPADES),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is FULL_HOUSE and the tiebreaker key is (13, 2)
+    # three-rank (King=13) comes first, pair-rank (2) second,
+    # regardless of card order in the input
+    assert ranked.category == HandCategory.FULL_HOUSE
+    assert ranked.tiebreaker_key == (13, 2)
