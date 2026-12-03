@@ -13,3 +13,8 @@ FEATURE = "features/error_recovery.feature"
 @scenario(FEATURE, "INPUT-STORY-002-S1 Bad line between two good lines")
 def test_input_story_002_s1_bad_line_between_two_good_lines():
     """INPUT-STORY-002-S1: Bad line between two good lines"""
+
+
+@scenario(FEATURE, "INPUT-STORY-002-S2 Several bad lines in a row")
+def test_input_story_002_s2_several_bad_lines_in_a_row():
+    """INPUT-STORY-002-S2: Several bad lines in a row"""

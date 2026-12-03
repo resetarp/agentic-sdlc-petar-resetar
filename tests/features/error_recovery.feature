@@ -4,3 +4,13 @@ Feature: INPUT-STORY-002 Keep processing after a bad line
     Given the program is started with "python3 -m poker_hands"
     When the lines "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH|Black: 2H 3D 5S  White: 2C 3H 4S 8C AH|Black: 2H 3D 5S 9C KD  White: 2D 3H 5C 9S KH" are sent on stdin
     Then stdout holds the lines "White wins. - with high card: Ace|Error: invalid input - Black hand must contain exactly 5 cards, got 3.|Tie."
+
+  Scenario: INPUT-STORY-002-S2 Several bad lines in a row
+    Given the program is started with "python3 -m poker_hands"
+    When the lines "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KD|Black: 2H 3D 5S 9C KX  White: 2C 3H 4S 8C AH|Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C KH" are sent on stdin
+    Then stdout holds 3 lines
+    And line 1 starts with "Error: invalid input - "
+    And line 1 contains "KD"
+    And line 2 starts with "Error: invalid input - "
+    And line 2 contains "KX"
+    And line 3 is "Black wins. - with high card: 9"

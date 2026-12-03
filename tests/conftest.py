@@ -79,3 +79,27 @@ def send_lines(program, lines):
 def stdout_lines(result, lines):
     # THEN stdout holds exactly these lines, separated by "|", in order
     assert result.stdout.splitlines() == lines.split("|")
+
+
+@then(parsers.parse("stdout holds {count:d} lines"))
+def line_count(result, count):
+    # THEN stdout holds exactly this many lines
+    assert len(result.stdout.splitlines()) == count
+
+
+@then(parsers.parse('line {number:d} is "{text}"'))
+def line_is(result, number, text):
+    # THEN the numbered stdout line (1-based) is exactly the text
+    assert result.stdout.splitlines()[number - 1] == text
+
+
+@then(parsers.parse('line {number:d} starts with "{prefix}"'))
+def line_starts_with(result, number, prefix):
+    # THEN the numbered stdout line (1-based) begins with the prefix
+    assert result.stdout.splitlines()[number - 1].startswith(prefix)
+
+
+@then(parsers.parse('line {number:d} contains "{text}"'))
+def line_contains(result, number, text):
+    # THEN the numbered stdout line (1-based) contains the text
+    assert text in result.stdout.splitlines()[number - 1]
