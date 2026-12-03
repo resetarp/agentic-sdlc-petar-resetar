@@ -312,6 +312,29 @@ def test_game_be_004_1_s2_ace_low_straight_classified_with_wheel_key():
     assert ranked.tiebreaker_key == (5, 4, 3, 2, 1)
 
 
+def test_game_be_004_1_s3_wrap_around_k_a_2_3_4_is_high_card_not_a_straight():
+    """GAME-BE-004.1-S3: Wrap-around K-A-2-3-4 is High Card, not a Straight"""
+    # GIVEN a Hand built directly with KH AD 2S 3C 4H
+    # (ranks sorted: [14, 13, 4, 3, 2], not the wheel [14, 5, 4, 3, 2])
+    hand = _hand(
+        [
+            Card(Rank.KING, Suit.HEARTS),
+            Card(Rank.ACE, Suit.DIAMONDS),
+            Card(Rank.TWO, Suit.SPADES),
+            Card(Rank.THREE, Suit.CLUBS),
+            Card(Rank.FOUR, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is HIGH_CARD (the wrap-around is not a straight)
+    # and the tiebreaker key is (14, 13, 4, 3, 2)
+    assert ranked.category == HandCategory.HIGH_CARD
+    assert ranked.tiebreaker_key == (14, 13, 4, 3, 2)
+
+
 def test_game_be_003_2_s2_three_rank_comes_first_regardless_of_card_order():
     """GAME-BE-003.2-S2: Three-rank comes first regardless of card order"""
     # GIVEN a Hand built directly with KS KC 2H KD 2S
