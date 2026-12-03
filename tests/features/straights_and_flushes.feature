@@ -34,3 +34,8 @@ Feature: GAME-STORY-004 Straights and flushes
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: 4S 5H 6C 7D 8S  White: 4D 5C 6H 7S 8H" is sent on stdin
     Then stdout contains exactly "Tie."
+
+  Scenario: GAME-STORY-004-S8 Wrap-around K-A-2-3-4 is not a straight
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: KH AD 2S 3C 4H  White: QS JD 9C 7H 5D" is sent on stdin
+    Then stdout contains exactly "Black wins. - with high card: Ace"

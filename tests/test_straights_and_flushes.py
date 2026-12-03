@@ -45,3 +45,8 @@ def test_game_story_004_s6_flush_decided_by_second_card():
 @scenario(FEATURE, "GAME-STORY-004-S7 Two equal straights are a tie (QS-3)")
 def test_game_story_004_s7_two_equal_straights_are_a_tie_qs_3():
     """GAME-STORY-004-S7: Two equal straights are a tie (QS-3)"""
+
+
+@scenario(FEATURE, "GAME-STORY-004-S8 Wrap-around K-A-2-3-4 is not a straight")
+def test_game_story_004_s8_wrap_around_k_a_2_3_4_is_not_a_straight():
+    """GAME-STORY-004-S8: Wrap-around K-A-2-3-4 is not a straight"""
