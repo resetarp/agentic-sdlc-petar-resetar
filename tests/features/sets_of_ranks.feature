@@ -14,3 +14,8 @@ Feature: GAME-STORY-003 Sets of equal ranks
     Given the program is started with "python3 -m poker_hands"
     When the line "Black: 9S 9H 9C 9D KH  White: 3H 3D 3C KS KD" is sent on stdin
     Then stdout contains exactly "Black wins. - with four of a kind: 9"
+
+  Scenario: GAME-STORY-003-S4 Higher three-rank decides between Full Houses
+    Given the program is started with "python3 -m poker_hands"
+    When the line "Black: KH KD KC 2S 2H  White: QS QH QC AH AD" is sent on stdin
+    Then stdout contains exactly "Black wins. - with full house: King over 2"
