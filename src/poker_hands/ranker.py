@@ -108,4 +108,11 @@ def rank_hand(hand: Hand) -> RankedHand:
             HandCategory.STRAIGHT,
             tuple(ranks),
         )
+    suits = {card.suit for card in hand.cards}
+    if len(suits) == 1:
+        # Flush: all five cards share a suit (Ch 8.1, FLUSH = 6); the
+        # key is the five ranks descending, same structure as High Card.
+        # A suited straight is caught by the straight checks above
+        # (straight flush is GAME-STORY-005, not classified here).
+        return RankedHand(hand.player, HandCategory.FLUSH, tuple(ranks))
     return RankedHand(hand.player, HandCategory.HIGH_CARD, tuple(ranks))

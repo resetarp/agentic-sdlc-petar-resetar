@@ -379,3 +379,26 @@ def test_game_be_004_1_s4_ace_high_straight_classified_with_ace_as_high_card():
     # (14, 13, 12, 11, 10), the Ace counting as the high card
     assert ranked.category == HandCategory.STRAIGHT
     assert ranked.tiebreaker_key == (14, 13, 12, 11, 10)
+
+
+def test_game_be_004_2_s1_flush_classified_with_correct_key():
+    """GAME-BE-004.2-S1: Flush classified with correct key"""
+    # GIVEN a Hand built directly with 2H 4H 8H JH AH (all Hearts,
+    # non-consecutive)
+    hand = _hand(
+        [
+            Card(Rank.TWO, Suit.HEARTS),
+            Card(Rank.FOUR, Suit.HEARTS),
+            Card(Rank.EIGHT, Suit.HEARTS),
+            Card(Rank.JACK, Suit.HEARTS),
+            Card(Rank.ACE, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is FLUSH and the tiebreaker key is the five
+    # ranks in descending order (same structure as High Card)
+    assert ranked.category == HandCategory.FLUSH
+    assert ranked.tiebreaker_key == (14, 11, 8, 4, 2)
