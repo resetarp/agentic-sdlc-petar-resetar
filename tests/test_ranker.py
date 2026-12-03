@@ -480,3 +480,26 @@ def test_game_be_005_1_s2_royal_flush_classified_with_empty_key():
     # tiebreaker key is empty (ADR-004)
     assert ranked.category == HandCategory.ROYAL_FLUSH
     assert ranked.tiebreaker_key == ()
+
+
+def test_game_be_005_1_s3_king_high_suited_straight_is_not_royal():
+    """GAME-BE-005.1-S3: King-high same-suit straight is Straight Flush"""
+    # GIVEN a Hand built directly with 9H TH JH QH KH
+    # (all Hearts, 9-10-J-Q-K)
+    hand = _hand(
+        [
+            Card(Rank.NINE, Suit.HEARTS),
+            Card(Rank.TEN, Suit.HEARTS),
+            Card(Rank.JACK, Suit.HEARTS),
+            Card(Rank.QUEEN, Suit.HEARTS),
+            Card(Rank.KING, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is STRAIGHT_FLUSH, not ROYAL_FLUSH, and the
+    # tiebreaker key is (13, 12, 11, 10, 9)
+    assert ranked.category == HandCategory.STRAIGHT_FLUSH
+    assert ranked.tiebreaker_key == (13, 12, 11, 10, 9)
