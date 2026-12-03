@@ -180,6 +180,20 @@ def test_game_fe_004_1_s1_straight_with_a_face_card_high():
     assert output == "Black wins. - with straight: King"
 
 
+def test_game_fe_004_1_s2_straight_with_a_number_high_card_wheel():
+    """GAME-FE-004.1-S2: Straight with a number high card (the wheel)"""
+    # GIVEN a Result with winner "Black", category STRAIGHT,
+    # reason (Rank.FIVE,), kicker None
+    # (produced by Black: 2C 3D 4S 5H AD  White: 2H 2D 3C 6S 7H)
+    result = Result("Black", HandCategory.STRAIGHT, (Rank.FIVE,), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with straight: 5"
+    assert output == "Black wins. - with straight: 5"
+
+
 def test_game_fe_003_1_s2_full_house_face_card_spelled_out():
     """GAME-FE-003.1-S2: Full House reason with a face rank spelled out"""
     # GIVEN a Result with winner "Black", category FULL_HOUSE,
