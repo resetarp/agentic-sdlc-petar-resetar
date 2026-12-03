@@ -503,3 +503,26 @@ def test_game_be_005_1_s3_king_high_suited_straight_is_not_royal():
     # tiebreaker key is (13, 12, 11, 10, 9)
     assert ranked.category == HandCategory.STRAIGHT_FLUSH
     assert ranked.tiebreaker_key == (13, 12, 11, 10, 9)
+
+
+def test_game_be_005_1_s4_suited_wheel_is_a_straight_flush():
+    """GAME-BE-005.1-S4: Suited wheel is a Straight Flush with key (5,4,3,2,1)"""
+    # GIVEN a Hand built directly with AH 2H 3H 4H 5H
+    # (all Hearts, A-2-3-4-5)
+    hand = _hand(
+        [
+            Card(Rank.ACE, Suit.HEARTS),
+            Card(Rank.TWO, Suit.HEARTS),
+            Card(Rank.THREE, Suit.HEARTS),
+            Card(Rank.FOUR, Suit.HEARTS),
+            Card(Rank.FIVE, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is STRAIGHT_FLUSH with the Ace counted as 1
+    # (ADR-006): key (5, 4, 3, 2, 1)
+    assert ranked.category == HandCategory.STRAIGHT_FLUSH
+    assert ranked.tiebreaker_key == (5, 4, 3, 2, 1)

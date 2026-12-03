@@ -95,14 +95,15 @@ def rank_hand(hand: Hand) -> RankedHand:
             HandCategory.TWO_PAIRS,
             (high, low, kicker),
         )
+    suited = len({card.suit for card in hand.cards}) == 1
     if not pair_ranks and ranks == [14, 5, 4, 3, 2]:
-        # The wheel: A-2-3-4-5, with the Ace counted as 1 (ADR-006).
+        # The wheel: A-2-3-4-5, with the Ace counted as 1 (ADR-006);
+        # of one suit it is the lowest Straight Flush.
         return RankedHand(
             hand.player,
-            HandCategory.STRAIGHT,
+            HandCategory.STRAIGHT_FLUSH if suited else HandCategory.STRAIGHT,
             (5, 4, 3, 2, 1),
         )
-    suited = len({card.suit for card in hand.cards}) == 1
     if not pair_ranks and all(
         ranks[i] - ranks[i + 1] == 1 for i in range(len(ranks) - 1)
     ):
