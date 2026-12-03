@@ -41,3 +41,11 @@ def send_line(program, line):
 def stdout_is(result, expected):
     # THEN the program prints exactly the expected verdict
     assert result.stdout.strip() == expected
+
+
+@then("no verdict is printed")
+def no_verdict(result):
+    # THEN no line on stdout is a verdict
+    assert not any(
+        "wins." in line or "Tie." in line for line in result.stdout.splitlines()
+    )

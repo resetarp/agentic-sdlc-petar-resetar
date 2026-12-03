@@ -1,0 +1,15 @@
+"""Step definitions for tests/features/malformed_input.feature (INPUT-STORY-001).
+
+Shared step definitions (given/when/then) live in conftest.py and are
+loaded automatically by pytest. This file only binds the
+INPUT-STORY-001 scenarios to test functions.
+"""
+
+from pytest_bdd import scenario
+
+FEATURE = "features/malformed_input.feature"
+
+
+@scenario(FEATURE, "INPUT-STORY-001-S1 Too few cards (Ch 6.3)")
+def test_input_story_001_s1_too_few_cards_ch_6_3():
+    """INPUT-STORY-001-S1: Too few cards (Ch 6.3)"""
