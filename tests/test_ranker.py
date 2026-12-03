@@ -3,6 +3,16 @@ from poker_hands.hand import Hand
 from poker_hands.ranker import PRIMARY_RANKS, HandCategory, rank_hand
 
 
+def test_game_be_003_4_s1_primary_rank_table_entries_for_new_categories_are_correct():
+    """GAME-BE-003.4-S1: Table entries for new categories are correct"""
+    # GIVEN the primary-rank table in ranker
+    # WHEN it is read for THREE_OF_A_KIND, FULL_HOUSE and FOUR_OF_A_KIND
+    # THEN the values are 1, 2 and 1 respectively
+    assert PRIMARY_RANKS[HandCategory.THREE_OF_A_KIND] == 1
+    assert PRIMARY_RANKS[HandCategory.FULL_HOUSE] == 2
+    assert PRIMARY_RANKS[HandCategory.FOUR_OF_A_KIND] == 1
+
+
 def test_game_be_002_3_s1_table_covers_the_categories_built_so_far():
     """GAME-BE-002.3-S1: Table covers the categories built so far"""
     # GIVEN the primary-rank table in ranker
@@ -11,12 +21,10 @@ def test_game_be_002_3_s1_table_covers_the_categories_built_so_far():
     assert PRIMARY_RANKS[HandCategory.HIGH_CARD] == 0
     assert PRIMARY_RANKS[HandCategory.PAIR] == 1
     assert PRIMARY_RANKS[HandCategory.TWO_PAIRS] == 2
-    # and no higher category has an entry yet (GAME-STORY-003 to 005)
-    assert set(PRIMARY_RANKS) == {
-        HandCategory.HIGH_CARD,
-        HandCategory.PAIR,
-        HandCategory.TWO_PAIRS,
-    }
+    # entries for higher categories are added by GAME-BE-003.4-S1 and later
+    assert HandCategory.HIGH_CARD in PRIMARY_RANKS
+    assert HandCategory.PAIR in PRIMARY_RANKS
+    assert HandCategory.TWO_PAIRS in PRIMARY_RANKS
 
 
 def _hand(cards):
