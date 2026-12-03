@@ -245,3 +245,16 @@ def test_game_fe_005_1_s1_straight_flush_with_a_number_high_card():
 
     # THEN it returns "Black wins. - with straight flush: 9"
     assert output == "Black wins. - with straight flush: 9"
+
+
+def test_game_fe_005_1_s2_straight_flush_with_a_face_card_high():
+    """GAME-FE-005.1-S2: Straight Flush with a face card high"""
+    # GIVEN a Result with winner "Black", category STRAIGHT_FLUSH,
+    # reason (Rank.KING,), kicker None
+    result = Result("Black", HandCategory.STRAIGHT_FLUSH, (Rank.KING,), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with straight flush: King"
+    assert output == "Black wins. - with straight flush: King"
