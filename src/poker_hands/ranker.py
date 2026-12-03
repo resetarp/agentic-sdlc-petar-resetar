@@ -102,16 +102,23 @@ def rank_hand(hand: Hand) -> RankedHand:
             HandCategory.STRAIGHT,
             (5, 4, 3, 2, 1),
         )
+    suited = len({card.suit for card in hand.cards}) == 1
     if not pair_ranks and all(
         ranks[i] - ranks[i + 1] == 1 for i in range(len(ranks) - 1)
     ):
+        if suited:
+            # Same-suit consecutive ranks: Straight Flush (Ch 8.1).
+            return RankedHand(
+                hand.player,
+                HandCategory.STRAIGHT_FLUSH,
+                tuple(ranks),
+            )
         return RankedHand(
             hand.player,
             HandCategory.STRAIGHT,
             tuple(ranks),
         )
-    suits = {card.suit for card in hand.cards}
-    if len(suits) == 1:
+    if suited:
         # Flush: all five cards share a suit (Ch 8.1, FLUSH = 6); the
         # key is the five ranks descending, same structure as High Card.
         # A suited straight is caught by the straight checks above

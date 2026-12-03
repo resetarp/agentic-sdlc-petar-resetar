@@ -434,3 +434,26 @@ def test_game_be_004_2_s2_card_order_does_not_affect_the_key():
     # from the sorted-deal order of GAME-BE-004.2-S1
     assert ranked.category == HandCategory.FLUSH
     assert ranked.tiebreaker_key == (14, 11, 8, 4, 2)
+
+
+def test_game_be_005_1_s1_straight_flush_classified_with_correct_key():
+    """GAME-BE-005.1-S1: Straight Flush classified with correct key"""
+    # GIVEN a Hand built directly with 5H 6H 7H 8H 9H
+    # (all Hearts, consecutive 5 to 9)
+    hand = _hand(
+        [
+            Card(Rank.FIVE, Suit.HEARTS),
+            Card(Rank.SIX, Suit.HEARTS),
+            Card(Rank.SEVEN, Suit.HEARTS),
+            Card(Rank.EIGHT, Suit.HEARTS),
+            Card(Rank.NINE, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the category is STRAIGHT_FLUSH and the tiebreaker key is
+    # (9, 8, 7, 6, 5)
+    assert ranked.category == HandCategory.STRAIGHT_FLUSH
+    assert ranked.tiebreaker_key == (9, 8, 7, 6, 5)
