@@ -139,6 +139,20 @@ def test_game_fe_003_1_s1_full_house_formatted_with_over():
     assert output == "Black wins. - with full house: 4 over 2"
 
 
+def test_game_fe_003_1_s3_three_of_a_kind_formatted():
+    """GAME-FE-003.1-S3: Three of a Kind reason formatted"""
+    # GIVEN a Result with winner "Black", category THREE_OF_A_KIND,
+    # reason (Rank.SEVEN,), kicker None
+    # (produced by Black: 7H 7D 7S KH 3C  White: AS AH 9S 9H QC)
+    result = Result("Black", HandCategory.THREE_OF_A_KIND, (Rank.SEVEN,), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with three of a kind: 7"
+    assert output == "Black wins. - with three of a kind: 7"
+
+
 def test_game_fe_003_1_s2_full_house_face_card_spelled_out():
     """GAME-FE-003.1-S2: Full House reason with a face rank spelled out"""
     # GIVEN a Result with winner "Black", category FULL_HOUSE,

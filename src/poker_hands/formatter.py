@@ -20,6 +20,7 @@ _CATEGORY_NAMES = {
     HandCategory.HIGH_CARD: "high card",
     HandCategory.PAIR: "pair",
     HandCategory.TWO_PAIRS: "two pairs",
+    HandCategory.THREE_OF_A_KIND: "three of a kind",
     HandCategory.FULL_HOUSE: "full house",
 }
 
