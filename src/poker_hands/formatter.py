@@ -20,10 +20,12 @@ _CATEGORY_NAMES = {
     HandCategory.HIGH_CARD: "high card",
     HandCategory.PAIR: "pair",
     HandCategory.TWO_PAIRS: "two pairs",
+    HandCategory.FULL_HOUSE: "full house",
 }
 
 _CATEGORY_REASON_JOINERS = {
     HandCategory.TWO_PAIRS: " and ",
+    HandCategory.FULL_HOUSE: " over ",
 }
 
 

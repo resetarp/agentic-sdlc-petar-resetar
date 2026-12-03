@@ -124,3 +124,16 @@ def test_game_fe_002_1_s4_two_pairs_win_decided_by_a_kicker():
 
     # THEN it returns "Black wins. - with two pairs: Jack and 8, high card: 3"
     assert output == "Black wins. - with two pairs: Jack and 8, high card: 3"
+
+
+def test_game_fe_003_1_s1_full_house_formatted_with_over():
+    """GAME-FE-003.1-S1: Full House formatted with "over" (kata sample 2)"""
+    # GIVEN a Result with winner "Black", category FULL_HOUSE,
+    # reason (Rank.FOUR, Rank.TWO), kicker None
+    result = Result("Black", HandCategory.FULL_HOUSE, (Rank.FOUR, Rank.TWO), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with full house: 4 over 2"
+    assert output == "Black wins. - with full house: 4 over 2"
