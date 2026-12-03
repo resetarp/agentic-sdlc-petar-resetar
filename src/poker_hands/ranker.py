@@ -28,6 +28,8 @@ PRIMARY_RANKS: dict[HandCategory, int] = {
     HandCategory.TWO_PAIRS: 2,
     HandCategory.THREE_OF_A_KIND: 1,
     HandCategory.FULL_HOUSE: 2,
+    HandCategory.FLUSH: 0,
+    HandCategory.STRAIGHT: 1,
     HandCategory.FOUR_OF_A_KIND: 1,
 }
 

@@ -3,6 +3,15 @@ from poker_hands.hand import Hand
 from poker_hands.ranker import PRIMARY_RANKS, HandCategory, rank_hand
 
 
+def test_game_be_004_3_s1_table_entries_for_straight_and_flush_are_correct():
+    """GAME-BE-004.3-S1: Table entries for Straight and Flush are correct"""
+    # GIVEN the primary-rank table in ranker
+    # WHEN it is read for STRAIGHT and FLUSH
+    # THEN STRAIGHT maps to 1 and FLUSH maps to 0
+    assert PRIMARY_RANKS[HandCategory.STRAIGHT] == 1
+    assert PRIMARY_RANKS[HandCategory.FLUSH] == 0
+
+
 def test_game_be_003_4_s1_primary_rank_table_entries_for_new_categories_are_correct():
     """GAME-BE-003.4-S1: Table entries for new categories are correct"""
     # GIVEN the primary-rank table in ranker
