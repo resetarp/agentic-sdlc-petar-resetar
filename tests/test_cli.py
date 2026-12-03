@@ -53,3 +53,16 @@ def test_input_fe_001_1_s1_parser_error_becomes_an_error_line():
     assert stdout.getvalue() == (
         "Error: invalid input - Black hand must contain exactly 5 cards, got 3.\n"
     )
+
+
+def test_input_fe_001_1_s2_valid_lines_are_unaffected():
+    """INPUT-FE-001.1-S2: Valid lines are unaffected"""
+    # GIVEN stdin holds the line "Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH"
+    stdin = io.StringIO("Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH\n")
+    stdout = io.StringIO()
+
+    # WHEN main() runs
+    main(stdin, stdout)
+
+    # THEN stdout holds exactly one line: "White wins. - with high card: Ace"
+    assert stdout.getvalue() == "White wins. - with high card: Ace\n"
