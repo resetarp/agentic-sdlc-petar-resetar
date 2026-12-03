@@ -402,3 +402,26 @@ def test_game_be_004_2_s1_flush_classified_with_correct_key():
     # ranks in descending order (same structure as High Card)
     assert ranked.category == HandCategory.FLUSH
     assert ranked.tiebreaker_key == (14, 11, 8, 4, 2)
+
+
+def test_game_be_004_2_s2_card_order_does_not_affect_the_key():
+    """GAME-BE-004.2-S2: Card order in input does not affect the key"""
+    # GIVEN the same five cards as GAME-BE-004.2-S1 in the order
+    # AH 2H JH 8H 4H (all Hearts, shuffled)
+    hand = _hand(
+        [
+            Card(Rank.ACE, Suit.HEARTS),
+            Card(Rank.TWO, Suit.HEARTS),
+            Card(Rank.JACK, Suit.HEARTS),
+            Card(Rank.EIGHT, Suit.HEARTS),
+            Card(Rank.FOUR, Suit.HEARTS),
+        ]
+    )
+
+    # WHEN rank_hand is called
+    ranked = rank_hand(hand)
+
+    # THEN the tiebreaker key is the five ranks descending, unchanged
+    # from the sorted-deal order of GAME-BE-004.2-S1
+    assert ranked.category == HandCategory.FLUSH
+    assert ranked.tiebreaker_key == (14, 11, 8, 4, 2)
