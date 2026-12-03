@@ -167,6 +167,19 @@ def test_game_fe_003_1_s4_four_of_a_kind_formatted_with_single_rank():
     assert output == "Black wins. - with four of a kind: 9"
 
 
+def test_game_fe_004_1_s1_straight_with_a_face_card_high():
+    """GAME-FE-004.1-S1: Straight with a face card high"""
+    # GIVEN a Result with winner "Black", category STRAIGHT,
+    # reason (Rank.KING,), kicker None
+    result = Result("Black", HandCategory.STRAIGHT, (Rank.KING,), None)
+
+    # WHEN format_result is called
+    output = format_result(result)
+
+    # THEN it returns "Black wins. - with straight: King"
+    assert output == "Black wins. - with straight: King"
+
+
 def test_game_fe_003_1_s2_full_house_face_card_spelled_out():
     """GAME-FE-003.1-S2: Full House reason with a face rank spelled out"""
     # GIVEN a Result with winner "Black", category FULL_HOUSE,
