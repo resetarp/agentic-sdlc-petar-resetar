@@ -212,7 +212,7 @@ cd docs && make html
 - [x] Module 3: Software Requirements - user story derivation agent
 - [x] Module 4: CI/CD - deployment pipeline agent
 - [x] Module 5: TDD/BDD - multi-agent test system
-- [ ] Module 6: Final Project - individual kata using all agents (in review)
+- [x] Module 6: Final Project - individual kata using all agents
 
 ## Author
 
