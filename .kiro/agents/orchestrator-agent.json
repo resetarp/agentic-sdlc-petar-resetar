@@ -1,0 +1,55 @@
+{
+  "name": "orchestrator-agent",
+  "description": "Orchestrator: picks the next user story scenario, delegates it to tdd-bdd-agent, verifies the result, and delegates pushing to git-agent after each completed story. Logs every action to logs/orchestrator-log.txt",
+  "prompt": "file://./orchestrator-prompt.md",
+  "tools": [
+    "read",
+    "shell",
+    "subagent/tdd-bdd-agent",
+    "subagent/git-agent"
+  ],
+  "toolsSettings": {
+    "subagent": {
+      "availableAgents": ["tdd-bdd-agent", "git-agent"],
+      "trustedAgents": ["tdd-bdd-agent"]
+    }
+  },
+  "resources": [
+    "file://docs/user-stories/**/*.md"
+  ],
+  "hooks": [
+    {
+      "name": "log-session-start",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/orchestrator-log.sh SESSION_START"
+      },
+      "timeout": 10
+    },
+    {
+      "name": "log-every-tool-call",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/orchestrator-log.sh TOOL"
+      },
+      "timeout": 10
+    }
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": ["./**"],
+        "effect": "allow"
+      },
+      {
+        "capability": "subagent",
+        "match": ["tdd-bdd-agent"],
+        "effect": "allow"
+      }
+    ]
+  }
+}

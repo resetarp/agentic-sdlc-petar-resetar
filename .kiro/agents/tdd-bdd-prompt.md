@@ -261,10 +261,18 @@ in `docs/user-stories/`. In general:
 3. FE sub-stories (here: `formatter`, then the `cli` entry point)
 4. STORY acceptance scenarios end to end (e.g. GAME-STORY-001-S1 to S4)
 
+Acceptance scenarios ALWAYS come last, even when a story's own
+"Implementation order" lists its feature file first: every commit must be
+GREEN, and a feature file whose scenarios cannot pass yet would be a commit
+on RED. Never mark a test xfail or skip to get around this.
+
 Because acceptance scenarios come last, the BE/FE work may already make one
 pass on its first run. If so, say so, then prove the test can fail
 (temporarily change the expected text, see RED, revert it) and commit it as
 `test(e2e)` instead of `feat`.
+
+Every `test(...)` commit (unit or e2e) must have a body line starting with
+"Test proven to fail:" followed by the RED failure line you saw.
 
 ## Critical Rules
 
@@ -276,3 +284,6 @@ pass on its first run. If so, say so, then prove the test can fail
 - ALWAYS commit when a test goes GREEN
 - Use GIVEN-WHEN-THEN comments in every test
 - Reference Story ID and Scenario ID in test names and commits
+- NEVER bypass a git hook: no `--no-verify`, no `-n`, no `SKIP=<hook>`, no
+  `core.hooksPath` override. If a hook fails, fix the cause; if you cannot,
+  stop and report

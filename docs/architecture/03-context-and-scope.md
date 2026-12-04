@@ -35,7 +35,7 @@ PlantUML source: [diagrams/c4-context.puml](diagrams/c4-context.puml)
 |-----------|--------|
 | Direction | Player → System |
 | Channel   | stdin (interactive terminal or pipe) |
-| Format    | One game per line: `<Name>: C1 C2 C3 C4 C5  <Name>: C1 C2 C3 C4 C5` |
+| Format    | One game per line: `<Name>: C1 C2 C3 C4 C5  <Name>: C1 C2 C3 C4 C5`, with two different, non-empty names (Ch 8.3 rule 5) |
 | Card notation | Value: `2 3 4 5 6 7 8 9 T J Q K A`; Suit: `C D H S` |
 | Example   | `Black: 2H 3D 5S 9C KD  White: 2C 3H 4S 8C AH` |
 

@@ -65,6 +65,8 @@ The system has one meaningful error path: invalid input from the user.
 
 | Situation | Where detected | Behaviour |
 |-----------|---------------|-----------|
+| Line does not match the input pattern (Ch 8.3 rule 1) | `parser` | Raises `ValueError` quoting the line, or the hand that lacks its colon, without the line ending, e.g. `input line must hold two hands: 'garbage'`. |
+| Empty player name, or both hands with the same name (Ch 8.3 rule 5) | `parser` | Raises `ValueError` naming the problem, e.g. `both hands belong to Black` or `player name must not be empty: ': 2H 3D 5S 9C KD'`. |
 | Wrong number of cards in a hand | `hand` (raised while `parser` builds the `Hand`) | The `Hand` constructor raises `ValueError` with a message naming the player and the actual count, e.g. `Black hand must contain exactly 5 cards, got 3`. `parser` lets it propagate unchanged. |
 | Unrecognised rank or suit token | `parser` | Raises `ValueError` naming the bad token. |
 | Duplicate card, within one hand or shared by both hands | `parser` | Raises `ValueError` naming the duplicate card (and, when it is in both hands, both players). |
@@ -93,6 +95,8 @@ constructor it calls. No component after `parser` re-validates:
    constructor (Ch 5.3 `hand`), which `parser` calls for each hand; `parser`
    does not count the cards a second time.
 4. No card appears twice in the input line, whether within one hand or across both hands. Both hands are dealt from a single 52-card deck.
+5. Both player names are non-empty and different from each other, so the
+   verdict names exactly one hand.
 
 After `parser` returns two `Hand` instances, all subsequent components can
 treat their input as valid without defensive checks.
